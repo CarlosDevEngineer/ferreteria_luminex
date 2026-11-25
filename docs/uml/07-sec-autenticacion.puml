@@ -1,0 +1,109 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - AUTENTICACIÓN Y CONTROL DE ACCESO
+' Cubre RF-014 / RNF-001 / RNF-003
+' Implementado en: app/api/auth/login/route.ts, proxy.ts, lib/jwt.ts, lib/api.ts
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Usuario" as U
+boundary "Navegador\n(LoginForm.tsx)" as UI
+control "Proxy\n(Middleware)" as MW
+control "API Autenticación\nPOST /api/auth/login" as API
+control "Servicio JWT\n(lib/jwt.ts)" as JWT
+control "bcrypt" as BC
+database "PostgreSQL\ntabla usuarios / roles" as DB
+
+U -> UI : Ingresa usuario y contraseña
+activate UI
+
+UI -> MW : POST /api/auth/login
+activate MW
+MW -> MW : Excluye /api del matcher
+MW --> UI : Continúa (NextResponse.next())
+deactivate MW
+
+UI -> API : POST { usuario, password }
+activate API
+
+API -> API : Valida que los campos no estén vacíos
+
+alt usuario o password vacíos
+  API --> UI : 400 "Ingresa usuario y contraseña"
+  deactivate API
+  UI --> U : Muestra mensaje de error
+else campos completos
+  API -> DB : SELECT * FROM usuarios WHERE usuario = ?
+  activate DB
+  DB --> API : registro usuario + rol
+  deactivate DB
+
+  alt usuario no existe o estado = false
+    API --> UI : 401 "Usuario o contraseña incorrectos"
+    deactivate API
+    UI --> U : Muestra mensaje de error
+
+  else usuario existe y activo
+    API -> BC : compare(password, hash)
+    activate BC
+    BC --> API : true / false
+    deactivate BC
+
+    alt contraseña incorrecta
+      API --> UI : 401 "Usuario o contraseña incorrectos"
+      deactivate API
+      UI --> U : Muestra mensaje de error
+
+    else contraseña correcta
+      API -> JWT : createSessionToken({ sub, usuario, nombre, apellido, rol, id_rol })
+      activate JWT
+      JWT --> API : token firmado (HS256, exp 24 h)
+      deactivate JWT
+
+      API -> API : Set-Cookie session\nhttpOnly, sameSite=lax, secure, maxAge=86400
+      API --> UI : 200 { ok, rol, redirect }
+      deactivate API
+
+      UI -> MW : Navega a /dashboard
+      activate MW
+      MW -> JWT : verifySessionToken(cookie)
+      activate JWT
+      JWT --> MW : session
+      deactivate JWT
+      MW -> MW : Valida permisos por rol\n(ADMIN_ONLY_PREFIXES)
+      MW --> UI : Redirige a /dashboard/{rol}
+      deactivate MW
+
+      UI --> U : Muestra panel principal
+    end
+  end
+end
+
+deactivate UI
+
+@enduml

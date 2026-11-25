@@ -1,0 +1,159 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - REGISTRAR COMPRA
+' Cubre RF-016, RF-017, RF-018
+' Implementado en: app/api/compras/route.ts (POST, líneas 41-165)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Administrador" as A
+boundary "Formulario Nueva Compra\n(NuevaCompraForm.tsx)" as UI
+control "API Compras\nPOST /api/compras" as API
+control "Control de Acceso\nrequireAdmin()" as SEC
+control "Prisma ORM\n$transaction" as PR
+database "PostgreSQL\ncompras / detalle_compra /\nproveedores / productos /\ninventario / movimientos" as DB
+
+A -> UI : Selecciona proveedor y agrega\nproductos con cantidad y precio de compra
+activate UI
+UI -> API : POST /api/compras\n{ id_proveedor, numero_factura, tipo_comprobante,\nitems[], descuento, observaciones }
+activate API
+
+API -> SEC : requireAdmin()
+activate SEC
+SEC --> API : session | error 401 / 403
+deactivate SEC
+
+alt Rol sin permiso
+  API --> UI : 403 "Permiso denegado"
+  deactivate API
+
+else Sesión válida
+  alt La lista de ítems está vacía
+    API --> UI : 400 "Agrega al menos un producto a la compra"
+    deactivate API
+
+  else Hay ítems en la compra
+    alt No se seleccionó proveedor
+      API --> UI : 400 "Selecciona un proveedor"
+      deactivate API
+
+    else Proveedor seleccionado
+      API -> PR : proveedores.findUnique({ id_proveedor })
+      activate PR
+      PR -> DB : SELECT ... FROM proveedores
+      activate DB
+      DB --> PR : proveedor | null
+      deactivate DB
+      PR --> API : proveedor
+      deactivate PR
+
+      alt Proveedor inválido o inactivo
+        API --> UI : 400 "Proveedor inválido"
+        deactivate API
+
+      else Proveedor válido
+        API -> API : Valida producto, cantidad y\nprecio de compra de cada ítem
+        alt Algún ítem es inválido
+          API --> UI : 400 "Cada ítem requiere producto,\ncantidad y precio de compra válidos"
+          deactivate API
+
+        else Todos los ítems son válidos
+          API -> PR : productos.findMany({ include: inventario })
+          activate PR
+          PR -> DB : SELECT productos
+          activate DB
+          DB --> PR : productos
+          deactivate DB
+          PR --> API : productos
+          deactivate PR
+
+          alt Algún producto no existe
+            API --> UI : 400 "Producto no encontrado"
+            deactivate API
+
+          else Todos los productos existen
+            API -> API : Calcula subtotal por línea,\ndescuento y total de la compra
+
+            note over API, DB
+              TRANSACCIÓN: la compra, su detalle, el
+              ingreso de stock y los movimientos se
+              guardan de forma atómica.
+            end note
+
+            API -> PR : BEGIN TRANSACTION
+            API -> PR : compras.create({ ... detalle_compra: { create: detalle } })
+            PR -> DB : INSERT INTO compras + detalle_compra
+            activate DB
+            DB --> PR : compra creada
+            deactivate DB
+            PR --> API : compra
+            deactivate PR
+
+            loop Por cada producto comprado
+              alt El producto ya tiene inventario
+                API -> PR : inventario.update({ stock_actual: { increment } })
+                PR -> DB : UPDATE inventario SET stock_actual = stock_actual + N
+                activate DB
+                DB --> PR : stock actualizado
+                deactivate DB
+                PR --> API : ok
+                deactivate PR
+              else El producto no tenía inventario
+                API -> PR : inventario.create({ stock_actual: cantidad })
+                PR -> DB : INSERT INTO inventario
+                activate DB
+                DB --> PR : inventario creado
+                deactivate DB
+                PR --> API : ok
+                deactivate PR
+              end
+
+              API -> PR : movimientos_inventario.create(\n{ tipo_movimiento: "ENTRADA",\nmotivo: "Compra a proveedor" })
+              PR -> DB : INSERT INTO movimientos_inventario
+              activate DB
+              DB --> PR : movimiento creado
+              deactivate DB
+              PR --> API : ok
+              deactivate PR
+            end
+
+            API -> PR : COMMIT
+            API --> UI : 201 { ok: true, compra }
+            deactivate API
+
+            UI --> A : Muestra la compra registrada\ny el stock actualizado
+          end
+        end
+      end
+    end
+  end
+end
+
+deactivate UI
+
+@enduml

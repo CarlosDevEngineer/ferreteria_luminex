@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 4 - Clientes | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 4 — Clientes</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframes de gestión de clientes</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 4.1.</b> <span>Listado y búsqueda de clientes (</span><span class="mono">/dashboard/clientes</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/clientes</span></div>
+      <div class="win-title mono">Ferretería Luminex — Clientes</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a class="on" href="#">Clientes</a><a href="#">Inventario</a>
+            <a href="#">Categorías</a><a href="#">Compras</a><a href="#">Proveedores</a>
+            <a href="#">Usuarios</a><a href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / clientes</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Clientes</h1>
+            <p class="ps">Administra tus clientes; también puedes registrarlos al hacer una venta</p>
+
+            <div class="bar">
+              <div class="f"><label>Buscar</label><div class="ctl w">Buscar por nombre, CI/NIT o teléfono…</div></div>
+              <div class="sp"></div>
+              <span class="btn solid">+ Nuevo cliente</span>
+            </div>
+
+            <table class="t">
+              <thead>
+                <tr><th>Nombre</th><th>CI/NIT</th><th>Teléfono</th><th>Correo</th><th>Dirección</th><th class="r">Ventas</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>XXXXX XXXXX</td><td class="mono">9999999</td><td class="mono">9999999</td>
+                  <td class="mono">XXXXX@XXXXX.com</td><td>XXXXX</td><td class="r mono">99</td>
+                  <td><span class="bdg">Activo</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Desactivar</span></td>
+                </tr>
+                <tr class="alt">
+                  <td>XXXXX XXXXX</td><td class="mono">9999999</td><td class="mono">9999999</td>
+                  <td class="mono">—</td><td>XXXXX</td><td class="r mono">99</td>
+                  <td><span class="bdg">Activo</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Desactivar</span></td>
+                </tr>
+                <tr>
+                  <td>XXXXX XXXXX</td><td class="mono">—</td><td class="mono">—</td>
+                  <td class="mono">—</td><td class="mono">—</td><td class="r mono">0</td>
+                  <td><span class="bdg">Inactivo</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Activar</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">La búsqueda filtra por nombre, apellido, CI/NIT y teléfono. La columna «Ventas» muestra la cantidad de ventas asociadas al cliente. No existe eliminación de registros.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 4.2.</b> <span>Formulario de registro de cliente.</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/clientes</span></div>
+      <div class="win-title mono">Ferretería Luminex — Nuevo cliente</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a class="on" href="#">Clientes</a><a href="#">Inventario</a>
+            <a href="#">Categorías</a><a href="#">Compras</a><a href="#">Proveedores</a>
+            <a href="#">Usuarios</a><a href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / clientes</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Clientes</h1>
+            <p class="ps">Administra tus clientes; también puedes registrarlos al hacer una venta</p>
+            <div class="ovl">
+              <div class="mdl">
+                <div class="mdl-hd"><span>Nuevo cliente</span><span class="x">✕</span></div>
+                <div class="mdl-bd">
+                  <div class="grid2">
+                    <div class="f"><label>Nombre</label><div class="ctl w">XXXXX</div></div>
+                    <div class="f"><label>Apellido</label><div class="ctl w">XXXXX</div></div>
+                    <div class="f"><label>CI / NIT</label><div class="ctl w mono">9999999</div></div>
+                    <div class="f"><label>Teléfono</label><div class="ctl w mono">9999999</div></div>
+                    <div class="f full"><label>Correo</label><div class="ctl w mono">XXXXX@XXXXX.com</div></div>
+                    <div class="f full"><label>Dirección</label><div class="ctl w">XXXXX</div></div>
+                  </div>
+                </div>
+                <div class="mdl-ft"><span class="btn">Cancelar</span><span class="btn solid">Guardar</span></div>
+              </div>
+            </div>
+            <p class="note">Solo «Nombre» es obligatorio. El formulario de edición («Editar cliente») presenta exactamente los mismos campos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

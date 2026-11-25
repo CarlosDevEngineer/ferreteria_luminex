@@ -1,0 +1,108 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE CASOS DE USO
+' Sistema ERP - Ferretería LUMINEX ELECTRO CABLE
+' Proyecto de Grado - CATEC, Oruro - Bolivia
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam usecase {
+  BackgroundColor #EEF4F5
+  BorderColor #0A4453
+  FontColor #0A0A0A
+  ArrowColor #0A4453
+}
+skinparam actor {
+  BorderColor #0A4453
+  FontColor #0A4453
+  BackgroundColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #0A4453
+  FontColor #0A4453
+  BackgroundColor #FFFFFF
+}
+skinparam database {
+  BorderColor #0A4453
+  FontColor #0A4453
+  BackgroundColor #FFFFFF
+}
+
+left to right direction
+
+actor "Usuario\nAdministrador /\nAdministrativo" as Adm
+actor "Personal\nde Ventas" as Vend
+actor "Propietaria" as Due
+
+rectangle "Sistema ERP\nFerretería LUMINEX\nELECTRO CABLE" as Sistema {
+
+  usecase "UC-01\nAutenticarse\n(RF-014)" as UC01
+  usecase "UC-02\nGestionar usuarios\n(RF-013, RF-015)" as UC02
+  usecase "UC-03\nRegistrar proveedor\n(RF-017)" as UC03
+  usecase "UC-04\nConsultar proveedores\n(RF-017)" as UC04
+  usecase "UC-05\nRegistrar cliente\n(RF-011)" as UC05
+  usecase "UC-06\nConsultar clientes\n(RF-011)" as UC06
+  usecase "UC-07\nRegistrar producto\n(RF-001)" as UC07
+  usecase "UC-08\nActualizar producto\n(RF-002)" as UC08
+  usecase "UC-09\nConsultar productos\npor código, nombre\n o categoría (RF-003)" as UC09
+  usecase "UC-10\nGestionar stock y\nalertas de mínimo\n(RF-004)" as UC10
+  usecase "UC-11\nCambiar estado de\nproducto (RF-005)" as UC11
+  usecase "UC-12\nRegistrar venta\n(RF-006)" as UC12
+  usecase "UC-13\nAplicar descuentos\n(RF-007)" as UC13
+  usecase "UC-14\nElegir método\nde pago (RF-008)" as UC14
+  usecase "UC-15\nGenerar factura\nautomática (RF-009)" as UC15
+  usecase "UC-16\nConsultar historial\nde ventas (RF-010)" as UC16
+  usecase "UC-17\nRegistrar compra\n(RF-016)" as UC17
+  usecase "UC-18\nActualizar stock\npor compra (RF-018)" as UC18
+  usecase "UC-19\nGenerar reportes\n(RNF-002)" as UC19
+  usecase "UC-20\nCerrar sesión" as UC20
+
+  usecase "Registrar venta <<include>>" as INC12
+  usecase "Consultar disponibilidad\nde stock <<include>>" as INC10
+  usecase "Actualizar stock\n<<include>>" as INC18
+}
+
+' --- Relaciones de comunicación
+Due -- UC01
+Due -- UC19
+Vend -- UC01
+Vend -- UC05
+Vend -- UC06
+Vend -- UC09
+Vend -- UC10
+Vend -- UC12
+Vend -- UC16
+Vend -- UC20
+Adm -- UC01
+Adm -- UC02
+Adm -- UC03
+Adm -- UC04
+Adm -- UC05
+Adm -- UC06
+Adm -- UC07
+Adm -- UC08
+Adm -- UC09
+Adm -- UC10
+Adm -- UC11
+Adm -- UC12
+Adm -- UC16
+Adm -- UC17
+Adm -- UC19
+Adm -- UC20
+
+' --- Relaciones include
+UC12 ..> INC12 : <<include>>
+UC17 ..> INC18 : <<include>>
+UC12 ..> INC10 : <<include>>
+INC18 ..> UC10 : <<include>>
+
+' --- Relaciones extend
+UC13 ..> UC12 : <<extend>>
+UC14 ..> UC12 : <<extend>>
+UC15 ..> UC12 : <<extend>>
+UC19 ..> UC16 : <<extend>>
+
+@enduml

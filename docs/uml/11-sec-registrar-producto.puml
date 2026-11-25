@@ -1,0 +1,140 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - REGISTRAR PRODUCTO
+' Cubre RF-001 y RF-004 (stock inicial)
+' Implementado en: app/api/productos/route.ts (POST, líneas 78-116)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Administrador" as A
+boundary "Formulario Nuevo Producto\n(ProductosTable.tsx)" as UI
+control "API Productos\nPOST /api/productos" as API
+control "Control de Acceso\nrequireSession()" as SEC
+control "Prisma ORM\n$transaction" as PR
+database "PostgreSQL\nproductos / categorias /\ninventario / movimientos" as DB
+
+A -> UI : Completa categoría, código, nombre,\nunidad, precios, stock y ubicación
+activate UI
+UI -> API : POST /api/productos\n{ id_categoria, codigo, nombre, unidad_medida,\nprecio_compra, precio_venta, stock_minimo,\nstock_actual, ubicacion }
+activate API
+
+API -> SEC : requireSession()
+activate SEC
+SEC --> API : session | error 401
+deactivate SEC
+
+alt Sin sesión válida
+  API --> UI : 401 "No autorizado"
+  deactivate API
+
+else Sesión válida
+  API -> API : Normaliza los datos\n(estado por defecto = true)
+
+  alt Faltan categoría, código, nombre o unidad
+    API --> UI : 400 "Categoría, código, nombre y\nunidad de medida son obligatorios"
+    deactivate API
+    UI --> A : Muestra mensaje de error
+
+  else Datos completos
+    API -> PR : categorias.findUnique({ id_categoria })
+    activate PR
+    PR -> DB : SELECT ... FROM categorias
+    activate DB
+    DB --> PR : categoría
+    deactivate DB
+    PR --> API : categoría
+    deactivate PR
+
+    alt Categoría inválida o inactiva
+      API --> UI : 400 "Categoría inválida"
+      deactivate API
+
+    else Categoría válida
+      API -> PR : productos.findUnique({ codigo })
+      activate PR
+      PR -> DB : SELECT ... WHERE codigo = ?
+      activate DB
+      DB --> PR : producto | null
+      deactivate DB
+      PR --> API : producto existente | null
+      deactivate PR
+
+      alt El código de producto ya existe
+        API --> UI : 409 "El código de producto ya existe"
+        deactivate API
+
+      else Código disponible
+        note over API, DB
+          Se abre una TRANSACCIÓN para que
+          el producto, su inventario y su
+          movimiento se guarden de forma
+          atómica (RNF-005).
+        end note
+
+        API -> PR : BEGIN TRANSACTION
+        API -> PR : productos.create({ ... })
+        PR -> DB : INSERT INTO productos
+        activate DB
+        DB --> PR : producto creado
+        deactivate DB
+        PR --> API : producto
+        deactivate PR
+
+        API -> PR : inventario.create({ id_producto, stock_actual, stock_minimo, ubicacion })
+        PR -> DB : INSERT INTO inventario
+        activate DB
+        DB --> PR : inventario creado
+        deactivate DB
+        PR --> API : inventario
+        deactivate PR
+
+        alt stock_actual > 0
+          API -> PR : movimientos_inventario.create(\n{ tipo_movimiento: "ENTRADA",\nmotivo: "Registro inicial de producto" })
+          PR -> DB : INSERT INTO movimientos_inventario
+          activate DB
+          DB --> PR : movimiento creado
+          deactivate DB
+          PR --> API : movimiento
+          deactivate PR
+        else stock_actual = 0
+          API -> API : No se registra movimiento inicial
+        end
+
+        API -> PR : COMMIT
+        API --> UI : 201 { ok: true, producto }
+        deactivate API
+
+        UI --> A : Muestra el producto y su stock inicial
+      end
+    end
+  end
+end
+
+deactivate UI
+
+@enduml

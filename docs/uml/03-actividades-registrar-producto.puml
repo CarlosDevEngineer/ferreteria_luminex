@@ -1,0 +1,68 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE ACTIVIDADES - REGISTRAR PRODUCTO
+' Cubre RF-001 y RF-004
+' Implementado en: app/api/productos/route.ts (POST)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #EEF4F5
+skinparam ActivityBorderColor #0A4453
+skinparam ActivityFontColor #0A0A0A
+skinparam ArrowColor #0A4453
+skinparam ArrowFontColor #0A0A0A
+skinparam NoteBackgroundColor #B0CE1D
+skinparam NoteBorderColor #748713
+skinparam NoteFontColor #0A0A0A
+
+start
+
+:Entrar al módulo de Productos;
+
+repeat
+  :Completar el formulario:\ncategoría, código, nombre, unidad de\nmedida, precio de compra, precio de\nventa, stock mínimo, stock inicial\ny ubicación;
+  :Enviar POST /api/productos;
+
+  if (¿Sesión válida?) then (no)
+    :Redirigir a /login;
+    stop
+  else (sí)
+  endif
+
+  if (¿Categoría, código, nombre y unidad\nde medida están completos?) then (no)
+    :Mostrar "Categoría, código, nombre y unidad\nde medida son obligatorios";
+  else (sí)
+    :Consultar si la categoría existe\ny está activa;
+
+    if (¿Categoría válida?) then (no)
+      :Mostrar "Categoría inválida";
+    else (sí)
+      :Consultar si el código de producto\nya está registrado;
+
+      if (¿Código duplicado?) then (sí)
+        :Mostrar "El código de producto ya existe";
+      else (no)
+        partition "Transacción" {
+          :Crear el registro del producto;
+          :Crear el registro de inventario\ncon el stock inicial;
+          if (¿Stock inicial mayor a 0?) then (sí)
+            :Registrar movimiento ENTRADA\n"Registro inicial de producto";
+          else (no)
+          endif
+          :Confirmar la transacción;
+        }
+
+        partition "Si algo falla" {
+          :Deshacer todos los cambios\n(no queda producto sin inventario);
+        }
+
+        :Mostrar el producto en el listado\ncon su stock y su estado;
+        break
+      endif
+    endif
+  endif
+repeat while (¿Continuar registrando productos?) is (sí)
+stop
+
+@enduml

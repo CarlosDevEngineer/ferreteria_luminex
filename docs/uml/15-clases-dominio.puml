@@ -1,0 +1,179 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE CLASES DEL DOMINIO
+' Cubre RF-001 a RF-018
+' Implementado en: prisma/schema.prisma y app/api
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 11
+skinparam class {
+  BackgroundColor #EEF4F5
+  BorderColor #0A4453
+  FontColor #0A0A0A
+  ArrowColor #0A4453
+}
+skinparam classAttribute {
+  BackgroundColor #FFFFFF
+  FontColor #0A0A0A
+}
+
+class Rol {
+  +id_rol : int
+  +nombre : String
+  +descripcion : String
+  +estado : boolean
+}
+
+class Usuario {
+  +id_usuario : int
+  +nombre : String
+  +apellido : String
+  +usuario : String
+  +password : String
+  +telefono : String
+  +correo : String
+  +estado : boolean
+  +fecha_registro : Date
+  +registrar() : Usuario
+  +actualizar() : Usuario
+  +desactivar() : void
+  +autenticar() : Session
+}
+
+class Categoria {
+  +id_categoria : int
+  +nombre : String
+  +descripcion : String
+  +estado : boolean
+  +registrar() : Categoria
+  +actualizar() : Categoria
+}
+
+class Producto {
+  +id_producto : int
+  +codigo : String
+  +nombre : String
+  +descripcion : String
+  +unidad_medida : String
+  +precio_compra : Decimal
+  +precio_venta : Decimal
+  +stock_minimo : int
+  +estado : boolean
+  +fecha_registro : Date
+  +registrar() : Producto
+  +actualizar() : Producto
+  +buscar(criterio) : List<Producto>
+  +cambiarEstado() : void
+}
+
+class Inventario {
+  +id_inventario : int
+  +stock_actual : int
+  +stock_minimo : int
+  +ubicacion : String
+  +fecha_actualizacion : Date
+  +esStockBajo() : boolean
+  +ingresar(cantidad) : void
+  +descontar(cantidad) : void
+}
+
+class MovimientoInventario {
+  +id_movimiento : int
+  +tipo_movimiento : String
+  +cantidad : int
+  +motivo : String
+  +fecha_movimiento : Date
+}
+
+class Cliente {
+  +id_cliente : int
+  +nombre : String
+  +apellido : String
+  +ci_nit : String
+  +telefono : String
+  +correo : String
+  +direccion : String
+  +estado : boolean
+  +fecha_registro : Date
+  +registrar() : Cliente
+  +buscar(criterio) : List<Cliente>
+}
+
+class Proveedor {
+  +id_proveedor : int
+  +razon_social : String
+  +contacto : String
+  +nit : String
+  +telefono : String
+  +correo : String
+  +direccion : String
+  +estado : boolean
+  +fecha_registro : Date
+  +registrar() : Proveedor
+  +actualizar() : Proveedor
+  +buscar(criterio) : List<Proveedor>
+}
+
+class Compra {
+  +id_compra : int
+  +fecha_compra : Date
+  +numero_factura : String
+  +tipo_comprobante : String
+  +subtotal : Decimal
+  +descuento : Decimal
+  +total : Decimal
+  +estado : String
+  +observaciones : String
+  +registrar() : Compra
+  +consultar(filtros) : List<Compra>
+  +calcularTotal() : Decimal
+}
+
+class DetalleCompra {
+  +id_detalle_compra : int
+  +cantidad : int
+  +precio_unitario : Decimal
+  +subtotal : Decimal
+}
+
+class Venta {
+  +id_venta : int
+  +fecha_venta : Date
+  +numero_factura : String
+  +tipo_comprobante : String
+  +metodo_pago : String
+  +subtotal : Decimal
+  +descuento : Decimal
+  +total : Decimal
+  +estado : String
+  +observaciones : String
+  +registrar() : Venta
+  +generarNumeroFactura() : String
+  +calcularTotal() : Decimal
+  +consultar(filtros) : List<Venta>
+}
+
+class DetalleVenta {
+  +id_detalle_venta : int
+  +cantidad : int
+  +precio_unitario : Decimal
+  +descuento : Decimal
+  +subtotal : Decimal
+}
+
+Rol "1" -- "*" Usuario : >
+Usuario "*" -- "*" Compra : registra
+Usuario "*" -- "*" Venta : registra
+Usuario "*" -- "*" MovimientoInventario : realiza
+Categoria "1" -- "*" Producto : >
+Producto "1" -- "0..1" Inventario : >
+Producto "*" -- "*" MovimientoInventario : >
+Proveedor "1" -- "*" Compra : >
+Compra "1" -- "*" DetalleCompra : >
+Producto "1" -- "*" DetalleCompra : >
+Cliente "0..1" -- "*" Venta : >
+Venta "1" -- "*" DetalleVenta : >
+Producto "1" -- "*" DetalleVenta : >
+
+@enduml

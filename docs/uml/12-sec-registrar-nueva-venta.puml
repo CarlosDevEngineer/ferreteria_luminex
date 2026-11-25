@@ -1,0 +1,210 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - REGISTRAR NUEVA VENTA
+' Cubre RF-006, RF-007, RF-008, RF-009, RF-010, RF-011, RF-018 (salida de stock)
+' Implementado en: app/api/ventas/route.ts (POST, líneas 61-228)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Personal de Ventas" as V
+boundary "Formulario Nueva Venta\n(NuevaVentaForm.tsx)" as UI
+control "API Ventas\nPOST /api/ventas" as API
+control "Control de Acceso\nrequireSession()" as SEC
+control "Prisma ORM\n$transaction" as PR
+database "PostgreSQL\nventas / detalle_venta /\nclientes / productos /\ninventario / movimientos" as DB
+
+V -> UI : Atiende al cliente y agrega\nproductos con cantidad y descuento
+activate UI
+
+UI -> API : POST /api/ventas\n{ id_cliente | cliente, items[], metodo_pago,\ntipo_comprobante, descuento, observaciones }
+activate API
+
+API -> SEC : requireSession()
+activate SEC
+SEC --> API : session | error 401
+deactivate SEC
+
+alt Sin sesión válida
+  API --> UI : 401 "No autorizado"
+  deactivate API
+  UI --> V : Redirige a /login
+
+else Sesión válida
+  API -> API : Valida el método de pago\n(EFECTIVO | TARJETA | TRANSFERENCIA)
+
+  alt La lista de ítems está vacía
+    API --> UI : 400 "Agrega al menos un producto a la venta"
+    deactivate API
+
+  else Hay ítems en la venta
+    ' --- Resolución del cliente (RF-011)
+    alt Se envió id_cliente
+      API -> PR : clientes.findUnique({ id_cliente })
+      activate PR
+      PR -> DB : SELECT ... FROM clientes
+      activate DB
+      DB --> PR : cliente | null
+      deactivate DB
+      PR --> API : cliente | null
+      deactivate PR
+      alt El cliente no existe
+        API --> UI : 400 "El cliente seleccionado no existe"
+        deactivate API
+      end
+
+    else Se enviaron datos de cliente nuevo
+      API -> PR : clientes.findFirst({ ci_nit })  \n' evita duplicados
+      activate PR
+      PR -> DB : SELECT ... WHERE ci_nit = ?
+      activate DB
+      DB --> PR : cliente existente | null
+      deactivate DB
+      PR --> API : cliente existente | null
+      deactivate PR
+
+      alt El CI/NIT ya existe
+        API -> API : Reutiliza el id_cliente existente
+      else Cliente nuevo
+        API -> PR : clientes.create({ ... })
+        PR -> DB : INSERT INTO clientes
+        activate DB
+        DB --> PR : cliente creado
+        deactivate DB
+        PR --> API : id_cliente
+        deactivate PR
+      end
+    end
+
+    ' --- Validación de ítems (RF-004)
+    API -> API : Valida que cada ítem tenga\nproducto y cantidad > 0
+    alt Algún ítem es inválido
+      API --> UI : 400 "Cada ítem requiere producto\ny cantidad válida"
+      deactivate API
+
+    else Todos los ítems son válidos
+      API -> PR : productos.findMany({ include: inventario })
+      activate PR
+      PR -> DB : SELECT productos + inventario
+      activate DB
+      DB --> PR : productos con stock
+      deactivate DB
+      PR --> API : productos
+      deactivate PR
+
+      loop Por cada producto del detalle
+        alt Producto inexistente
+          API --> UI : 400 "Producto no encontrado"
+        else Producto inactivo
+          API --> UI : 400 "El producto X está inactivo"
+        else Producto sin inventario
+          API --> UI : 400 "El producto X no tiene inventario"
+        else Stock insuficiente
+          API --> UI : 400 "Stock insuficiente de X\n(disponible: N)"
+        end
+      end
+
+      alt Alguna validación falló
+        API --> UI : 400 (error de validación)
+        deactivate API
+        UI --> V : Muestra el error y corrige el detalle
+
+      else Todas las validaciones pasaron
+        ' --- Número de factura automático (RF-009)
+        API -> PR : ventas.count({ numero_factura startsWith "FV-{año}-" })
+        activate PR
+        PR -> DB : SELECT COUNT(*)
+        activate DB
+        DB --> PR : n
+        deactivate DB
+        PR --> API : n
+        deactivate PR
+        API -> API : numeroFactura = FV-{año}-{n+1, 6 dígitos}
+
+        ' --- Cálculo de importes (RF-007)
+        API -> API : Calcula subtotal por línea,\ndescuento por línea, descuento global\ny total de la venta
+
+        note over API, DB
+          Se abre una TRANSACCIÓN: la venta,
+          su detalle, el descuento de stock y
+          los movimientos se guardan juntos.
+          Si algo falla, no se descuenta stock.
+        end note
+
+        API -> PR : BEGIN TRANSACTION
+        API -> PR : ventas.create({ ... detalle_venta: { create: detalle } })
+        PR -> DB : INSERT INTO ventas + detalle_venta
+        activate DB
+        DB --> PR : venta creada
+        deactivate DB
+        PR --> API : venta
+        deactivate PR
+
+        loop Por cada producto vendido
+          API -> PR : inventario.update({ stock_actual: { decrement } })
+          PR -> DB : UPDATE inventario SET stock_actual = stock_actual - N
+          activate DB
+          DB --> PR : stock actualizado
+          deactivate DB
+          PR --> API : ok
+          deactivate PR
+
+          API -> PR : movimientos_inventario.create(\n{ tipo_movimiento: "SALIDA",\nmotivo: "Venta {numero_factura}" })
+          PR -> DB : INSERT INTO movimientos_inventario
+          activate DB
+          DB --> PR : movimiento creado
+          deactivate DB
+          PR --> API : ok
+          deactivate PR
+        end
+
+        API -> PR : COMMIT
+        API --> UI : 201 { ok: true, venta }
+        deactivate API
+
+        UI -> API : GET /api/ventas (RF-010)
+        activate API
+        API -> PR : ventas.findMany({ fecha, cliente, producto })
+        activate PR
+        PR -> DB : SELECT ventas + detalle
+        activate DB
+        DB --> PR : historial
+        deactivate DB
+        PR --> API : ventas
+        deactivate PR
+        API --> UI : 200 { ventas }
+        deactivate API
+
+        UI --> V : Muestra la venta registrada y\nel comprobante generado
+      end
+    end
+  end
+end
+
+deactivate UI
+
+@enduml

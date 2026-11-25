@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 11 - Reportes | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 11 — Reportes</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframes de los tres reportes del sistema</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 11.1.</b> <span>Reporte de ventas (</span><span class="mono">/dashboard/reportes?tipo=ventas</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/reportes?tipo=ventas&amp;desde=99/99/9999&amp;hasta=99/99/9999</span></div>
+      <div class="win-title mono">Ferretería Luminex — Reporte de ventas</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a href="#">Categorías</a>
+            <a href="#">Compras</a><a href="#">Proveedores</a><a href="#">Usuarios</a><a class="on" href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / reportes</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Reportes</h1>
+            <p class="ps">Analiza las ventas, las compras y las existencias de la ferretería</p>
+
+            <div class="bar">
+              <div class="f"><label>Reporte</label><div class="ctl sel" style="min-width:150px;"><span>Ventas</span><i>▾</i></div></div>
+              <div class="f"><label>Desde</label><div class="ctl" style="min-width:110px;">99/99/9999</div></div>
+              <div class="f"><label>Hasta</label><div class="ctl" style="min-width:110px;">99/99/9999</div></div>
+              <div class="sp"></div>
+              <span class="btn">Imprimir</span>
+              <span class="btn solid">Descargar CSV</span>
+            </div>
+
+            <p class="sec">Resumen del periodo</p>
+            <div class="stats" style="grid-template-columns: repeat(6, 1fr);">
+              <div class="st"><div class="l">Ventas</div><div class="v mono">9999</div></div>
+              <div class="st"><div class="l">Ingresos</div><div class="v mono">Bs 9999999,99</div></div>
+              <div class="st"><div class="l">Ticket promedio</div><div class="v mono">Bs 9999,99</div></div>
+              <div class="st"><div class="l">Unidades vendidas</div><div class="v mono">9999</div></div>
+              <div class="st"><div class="l">Descuentos</div><div class="v mono">Bs 9999,99</div></div>
+              <div class="st"><div class="l">Método más usado</div><div class="v mono">EFECTIVO</div></div>
+            </div>
+
+            <div class="grid2" style="margin-top:14px;">
+              <div>
+                <p class="sub-h">Ventas por día</p>
+                <table class="t">
+                  <thead><tr><th>Fecha</th><th class="r">Ventas</th><th class="r">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">99/99/9999</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                    <tr class="alt"><td class="mono">99/99/9999</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p class="sub-h">Métodos de pago</p>
+                <table class="t">
+                  <thead><tr><th>Método</th><th class="r">Ventas</th><th class="r">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>EFECTIVO</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                    <tr class="alt"><td>TARJETA</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p class="sub-h">Productos más vendidos</p>
+                <table class="t">
+                  <thead><tr><th>Código</th><th>Producto</th><th class="r">Unidades</th><th class="r">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">PR-999</td><td>XXXXX</td><td class="r mono">999</td><td class="r mono">Bs 9999999,99</td></tr>
+                    <tr class="alt"><td class="mono">PR-999</td><td>XXXXX</td><td class="r mono">999</td><td class="r mono">Bs 9999999,99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <p class="sub-h">Desempeño por vendedor</p>
+                <table class="t">
+                  <thead><tr><th>Vendedor</th><th class="r">Ventas</th><th class="r">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td>XXXXX XXXXX</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                    <tr class="alt"><td>XXXXX XXXXX</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p class="sub-h" style="margin-top:14px;">Detalle de ventas</p>
+            <table class="t">
+              <thead><tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th>Vendedor</th><th>Pago</th><th class="r">Ítems</th><th class="r">Total</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FV-99-999999</td><td class="mono">99/99/9999 99:99</td><td>XXXXX XXXXX</td><td>XXXXX XXXXX</td><td>EFECTIVO</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                <tr class="alt"><td class="mono">—</td><td class="mono">99/99/9999 99:99</td><td>Público general</td><td>XXXXX XXXXX</td><td>TARJETA</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Al imprimir, el reporte muestra el encabezado «Ferretería LUMINEX ELECTRO CABLE», el título «Reporte de ventas» y el rango «Del 99/99/9999 al 99/99/9999».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 11.2.</b> <span>Reporte de compras (</span><span class="mono">/dashboard/reportes?tipo=compras</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/reportes?tipo=compras&amp;desde=99/99/9999&amp;hasta=99/99/9999</span></div>
+      <div class="win-title mono">Ferretería Luminex — Reporte de compras</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a href="#">Categorías</a>
+            <a href="#">Compras</a><a href="#">Proveedores</a><a href="#">Usuarios</a><a class="on" href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / reportes</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Reportes</h1>
+            <p class="ps">Analiza las ventas, las compras y las existencias de la ferretería</p>
+
+            <div class="bar">
+              <div class="f"><label>Reporte</label><div class="ctl sel" style="min-width:150px;"><span>Compras</span><i>▾</i></div></div>
+              <div class="f"><label>Desde</label><div class="ctl" style="min-width:110px;">99/99/9999</div></div>
+              <div class="f"><label>Hasta</label><div class="ctl" style="min-width:110px;">99/99/9999</div></div>
+              <div class="sp"></div>
+              <span class="btn">Imprimir</span>
+              <span class="btn solid">Descargar CSV</span>
+            </div>
+
+            <p class="sec">Resumen del periodo</p>
+            <div class="stats" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="st"><div class="l">Compras</div><div class="v mono">9999</div></div>
+              <div class="st"><div class="l">Invertido</div><div class="v mono">Bs 9999999,99</div></div>
+              <div class="st"><div class="l">Descuentos</div><div class="v mono">Bs 9999,99</div></div>
+              <div class="st"><div class="l">Proveedor principal</div><div class="v" style="font-size:12px;">XXXXX S.R.L.</div></div>
+            </div>
+
+            <p class="sub-h" style="margin-top:14px;">Compras por proveedor</p>
+            <table class="t">
+              <thead><tr><th>Proveedor</th><th class="r">Compras</th><th class="r">Total</th></tr></thead>
+              <tbody>
+                <tr><td>XXXXX S.R.L.</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                <tr class="alt"><td>XXXXX S.R.L.</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+              </tbody>
+            </table>
+
+            <p class="sub-h" style="margin-top:14px;">Detalle de compras</p>
+            <table class="t">
+              <thead><tr><th>Factura</th><th>Fecha</th><th>Proveedor</th><th>Registró</th><th class="r">Ítems</th><th class="r">Total</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">FV-99-999999</td><td class="mono">99/99/9999 99:99</td><td>XXXXX S.R.L.</td><td>XXXXX XXXXX</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+                <tr class="alt"><td class="mono">—</td><td class="mono">99/99/9999 99:99</td><td>XXXXX S.R.L.</td><td>XXXXX XXXXX</td><td class="r mono">99</td><td class="r mono">Bs 9999999,99</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 11.3.</b> <span>Reporte de inventario (</span><span class="mono">/dashboard/reportes?tipo=inventario</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/reportes?tipo=inventario</span></div>
+      <div class="win-title mono">Ferretería Luminex — Reporte de inventario</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a href="#">Categorías</a>
+            <a href="#">Compras</a><a href="#">Proveedores</a><a href="#">Usuarios</a><a class="on" href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / reportes</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Reportes</h1>
+            <p class="ps">Analiza las ventas, las compras y las existencias de la ferretería</p>
+
+            <div class="bar">
+              <div class="f"><label>Reporte</label><div class="ctl sel" style="min-width:150px;"><span>Inventario</span><i>▾</i></div></div>
+              <div class="sp"></div>
+              <span class="btn">Imprimir</span>
+              <span class="btn solid">Descargar CSV</span>
+            </div>
+
+            <p class="sec">Resumen del periodo</p>
+            <div class="stats" style="grid-template-columns: repeat(6, 1fr);">
+              <div class="st"><div class="l">Productos</div><div class="v mono">9999</div></div>
+              <div class="st"><div class="l">Unidades</div><div class="v mono">999999</div></div>
+              <div class="st"><div class="l">Valor a costo</div><div class="v mono">Bs 9999999,99</div></div>
+              <div class="st"><div class="l">Valor a venta</div><div class="v mono">Bs 9999999,99</div></div>
+              <div class="st"><div class="l">Utilidad potencial</div><div class="v mono">Bs 9999999,99</div></div>
+              <div class="st"><div class="l">Con stock bajo</div><div class="v mono">99</div></div>
+            </div>
+
+            <p class="sub-h" style="margin-top:14px;">Existencias valorizadas</p>
+            <table class="t">
+              <thead>
+                <tr><th>Código</th><th>Producto</th><th>Unidad</th><th class="r">Stock</th><th class="r">Mínimo</th><th class="r">P. compra</th><th class="r">P. venta</th><th class="r">Valor</th><th>Situación</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">PR-999</td><td>XXXXX</td><td>UNIDAD</td>
+                  <td class="r mono">999</td><td class="r mono">99</td>
+                  <td class="r mono">Bs 99,99</td><td class="r mono">Bs 99,99</td>
+                  <td class="r mono">Bs 9999999,99</td><td><span class="bdg">OK</span></td>
+                </tr>
+                <tr class="alt">
+                  <td class="mono">PR-999</td><td>XXXXX</td><td>CAJA</td>
+                  <td class="r mono">99</td><td class="r mono">99</td>
+                  <td class="r mono">Bs 99,99</td><td class="r mono">Bs 99,99</td>
+                  <td class="r mono">Bs 9999,99</td><td><span class="bdg">Stock bajo</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">El reporte de inventario no utiliza los filtros de fecha. Al imprimir muestra el subtítulo «Estado actual de existencias».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

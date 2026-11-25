@@ -1,0 +1,97 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - REGISTRAR CLIENTE
+' Cubre RF-011
+' Implementado en: app/api/clientes/route.ts (POST)
+'                  app/api/ventas/route.ts (registro en línea, líneas 91-116)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Personal de Ventas /\nAdministrador" as A
+boundary "Formulario Nuevo Cliente\n(ClientesTable.tsx)" as UI
+control "API Clientes\nPOST /api/clientes" as API
+control "Control de Acceso\nrequireSession()" as SEC
+control "Prisma ORM" as PR
+database "PostgreSQL\ntabla clientes" as DB
+
+A -> UI : Completa nombre, apellido,\nCI/NIT, teléfono, correo, dirección
+activate UI
+UI -> API : POST /api/clientes\n{ nombre, apellido, ci_nit, ... }
+activate API
+
+API -> SEC : requireSession()
+activate SEC
+SEC -> SEC : Verifica cookie y token
+SEC --> API : session | error 401
+deactivate SEC
+
+alt Sin sesión válida
+  API --> UI : 401 "No autorizado"
+  deactivate API
+
+else Sesión válida
+  API -> API : Normaliza los campos\n(apellido, ci_nit, telefono,\ncorreo, direccion -> null si vacíos)
+
+  alt El nombre está vacío
+    API --> UI : 400 "El nombre es obligatorio"
+    deactivate API
+    UI --> A : Muestra mensaje de error
+
+  else Nombre válido
+    API -> PR : clientes.create({ ... })
+    activate PR
+    PR -> DB : INSERT INTO clientes\n(nombre, apellido, ci_nit, telefono,\ncorreo, direccion, fecha_registro)
+    activate DB
+    DB --> PR : cliente creado (id_cliente)
+    deactivate DB
+    PR --> API : cliente
+    deactivate PR
+
+    API --> UI : 201 { ok: true, cliente }
+    deactivate API
+
+    UI -> API : GET /api/clientes?q=
+    activate API
+    API -> PR : clientes.findMany({ include: _count.ventas })
+    activate PR
+    PR -> DB : SELECT clientes + nº de ventas
+    activate DB
+    DB --> PR : listado
+    deactivate DB
+    PR --> API : clientes
+    deactivate PR
+    API --> UI : 200 { clientes }
+    deactivate API
+
+    UI --> A : Muestra el cliente en la tabla
+  end
+end
+
+deactivate UI
+
+@enduml

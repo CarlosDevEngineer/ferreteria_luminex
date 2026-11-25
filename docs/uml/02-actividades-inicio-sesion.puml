@@ -1,0 +1,67 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE ACTIVIDADES - INICIO DE SESIÓN
+' Cubre RF-014 / RNF-001
+' Implementado en: app/login/LoginForm.tsx, app/api/auth/login/route.ts, proxy.ts
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #EEF4F5
+skinparam ActivityBorderColor #0A4453
+skinparam ActivityFontColor #0A0A0A
+skinparam ArrowColor #0A4453
+skinparam ArrowFontColor #0A0A0A
+skinparam NoteBackgroundColor #B0CE1D
+skinparam NoteBorderColor #748713
+skinparam NoteFontColor #0A0A0A
+
+start
+
+:Acceder a /login;
+
+if (¿Existe una sesión activa?) then (sí)
+  :Redirigir al panel principal\nsegún el rol;
+  stop
+else (no)
+endif
+
+:Mostrar formulario de acceso\n(logo, usuario, contraseña);
+
+repeat
+  :Ingresar usuario y contraseña;
+  :Enviar POST /api/auth/login;
+
+  if (¿Usuario y contraseña enviados?) then (no)
+    :Mostrar "Ingresa usuario y contraseña";
+  else (sí)
+    :Consultar el usuario en la base de datos;
+
+    if (¿Existe y está activo?) then (no)
+      :Mostrar "Usuario o contraseña incorrectos";
+    else (sí)
+      :Verificar la contraseña cifrada\n(bcrypt.compare);
+
+      if (¿Contraseña correcta?) then (no)
+        :Mostrar "Usuario o contraseña incorrectos";
+      else (sí)
+        :Generar el token JWT de sesión;
+        :Guardar cookie "session"\n(httpOnly, sameSite=lax, 24 h);
+        :Redirigir según el rol\n(administrador o vendedor);
+        :Ingresar al sistema;
+        stop
+      endif
+    endif
+  endif
+repeat while (¿Continuar intentando?) is (sí)
+stop
+
+note right
+  El proxy (middleware) vuelve a
+  validar el token en cada navegación
+  dentro de /dashboard y bloquea
+  el acceso a los módulos de
+  administrador para el rol VENDEDOR.
+end note
+
+@enduml

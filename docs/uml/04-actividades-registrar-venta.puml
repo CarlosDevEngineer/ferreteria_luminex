@@ -1,0 +1,81 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE ACTIVIDADES - REGISTRAR NUEVA VENTA
+' Cubre RF-006, RF-007, RF-008, RF-009, RF-011
+' Implementado en: app/api/ventas/route.ts (POST)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #EEF4F5
+skinparam ActivityBorderColor #0A4453
+skinparam ActivityFontColor #0A0A0A
+skinparam ArrowColor #0A4453
+skinparam ArrowFontColor #0A0A0A
+skinparam NoteBackgroundColor #B0CE1D
+skinparam NoteBorderColor #748713
+skinparam NoteFontColor #0A0A0A
+
+start
+
+:Atender al cliente en el mostrador;
+:Entrar al módulo de Ventas;
+:Buscar y agregar productos\ncon su cantidad;
+
+while (¿Desea agregar más productos?) is (sí)
+  :Consultar la disponibilidad\nde stock del producto;
+  repeat
+    :Ingresar la cantidad a vender;
+    if (¿Hay stock suficiente?) then (no)
+      :Mostrar "Stock insuficiente\n(disponible: N)";
+    else (sí)
+      :Aceptar la cantidad;
+    endif
+  repeat while (¿Cantitud válida?) is (no)
+  :Agregar el producto al detalle;
+endwhile (no)
+
+if (¿El detalle tiene productos?) then (no)
+  :Mostrar "Agrega al menos un producto\na la venta";
+  stop
+else (sí)
+endif
+
+:Indicar el cliente:\nseleccionar uno existente\no registrar sus datos;
+
+if (¿El cliente tiene CI/NIT ya registrado?) then (sí)
+  :Reutilizar el cliente existente\n(evita duplicados);
+else (no)
+  :Registrar el cliente nuevo;
+endif
+
+:Seleccionar el método de pago\n(efectivo, tarjeta, transferencia);
+:Aplicar descuento por línea\no descuento global (opcional);
+:Calcular subtotal, descuento y total;
+
+if (¿Todos los productos están activos\ny con stock suficiente?) then (no)
+  :Mostrar el error\n(producto inactivo o sin stock);
+  stop
+else (sí)
+endif
+
+:Generar el número de factura\nautomático FV-{año}-{correlativo};
+
+partition "Transacción" {
+  :Registrar la cabecera de la venta;
+  :Registrar el detalle de la venta;
+  while (¿Quedan productos por procesar?) is (sí)
+    :Descontar la cantidad vendida\ndel stock del producto;
+    :Registrar movimiento de SALIDA\ncon el número de factura;
+  endwhile (no)
+  :Confirmar la transacción;
+}
+
+partition "Si algo falla" {
+  :Deshacer todos los cambios\n(el stock no se descuenta);
+}
+
+:Mostrar el comprobante generado\ny actualizar el historial;
+stop
+
+@enduml

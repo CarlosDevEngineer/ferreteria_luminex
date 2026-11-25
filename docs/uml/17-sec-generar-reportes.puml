@@ -1,0 +1,74 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - GENERAR REPORTES
+' Cubre RF-012, RNF-003
+' Implementado en: app/api/reportes/route.ts, lib/reportes.ts
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+title Generar Reportes — Secuencia
+
+actor "Administrador" as Adm
+boundary "ReportesClient.tsx" as UI
+boundary "page.tsx (Server Component)" as Page
+control "app/api/reportes/route.ts" as API
+control "lib/api.ts\n(requireAdmin)" as Auth
+control "lib/reportes.ts\n(agregaciones + CSV)" as Lib
+database "PostgreSQL\n(Prisma ORM)" as DB
+
+== Autenticación ==
+Adm -> UI : Selecciona "Reportes" en el menú
+UI -> Page : GET /dashboard/reportes?tipo&desde&hasta
+Page -> DB : prisma.ventas / compras / productos.findMany
+DB --> Page : Registros con sus relaciones
+Page -> UI : ReporteDatos (resumen, tablas y filas)
+UI -> UI : useRouter().push() al cambiar filtros
+
+== Consulta de la API ==
+Adm -> UI : Exportar CSV o imprimir
+UI -> API : GET /api/reportes?tipo=ventas&formato=csv
+API -> Auth : requireAdmin()
+Auth -> Auth : getSession() vía cookie "session"
+alt Sin sesión
+  Auth --> API : 401 No autorizado
+  API --> UI : 401 No autorizado
+else Rol no administrativo
+  Auth --> API : 403 Permiso denegado
+  API --> UI : 403 Permiso denegado
+else Acceso permitido
+  Auth --> API : session + error = null
+  API -> DB : findMany(where: { fecha_venta: { gte, lte } })
+  DB --> API : ventas con clientes, usuarios y detalle
+  API -> Lib : ventasPorDia(), ventasPorProducto(),\nventasPorVendedor(), ventasPorMetodoPago()
+  Lib --> API : Resumen y agrupaciones
+  API -> Lib : ventasCSV() (o resumenInventario())
+  Lib --> API : Cuerpo CSV con BOM
+  API --> UI : 200 text/csv + Content-Disposition
+  UI -> Adm : Descarga reporte-ventas.csv
+end
+@enduml

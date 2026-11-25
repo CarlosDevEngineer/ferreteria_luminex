@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 10 - Inventario | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 10 — Inventario</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframes del control de existencias</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 10.1.</b> <span>Listado de inventario y alerta de stock mínimo (</span><span class="mono">/dashboard/inventario</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/inventario</span></div>
+      <div class="win-title mono">Ferretería Luminex — Inventario</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Vendedor</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a class="on" href="#">Inventario</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">VENDEDOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / inventario</span><span class="mono">VENDEDOR</span></div>
+          <div class="body">
+            <h1 class="pt">Inventario</h1>
+            <p class="ps">Actualiza stock y monitorea alertas de stock mínimo</p>
+
+            <div class="alert">
+              <b>Alerta de stock mínimo</b>
+              Hay 99 productos con stock igual o por debajo del mínimo registrado. Revisa el inventario y registra compras para reabastecer.
+            </div>
+
+            <table class="t">
+              <thead>
+                <tr><th>Código</th><th>Producto</th><th class="r">Stock actual</th><th class="r">Stock mínimo</th><th>Ubicación</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">PR-999</td><td>XXXXX</td>
+                  <td class="r"><span class="bdg fill">999</span></td><td class="r mono">99</td>
+                  <td class="mono">A1</td><td><span class="bdg">OK</span></td>
+                  <td><span class="btn sm">Actualizar</span></td>
+                </tr>
+                <tr class="alt">
+                  <td class="mono">PR-999</td><td>XXXXX</td>
+                  <td class="r"><span class="bdg">99</span></td><td class="r mono">99</td>
+                  <td class="mono">BODEGA</td><td><span class="bdg">Bajo</span></td>
+                  <td><span class="btn sm">Actualizar</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">PR-999</td><td>XXXXX</td>
+                  <td class="r mono">999</td><td class="r mono">99</td>
+                  <td class="mono">—</td><td><span class="bdg">OK</span></td>
+                  <td><span class="btn sm">Actualizar</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">Este módulo no incluye buscador ni filtros. El estado «Bajo» aparece cuando el stock actual es igual o menor al stock mínimo. Cada fila permite actualizar el registro mediante la acción «Actualizar».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 10.2.</b> <span>Formulario de actualización de stock.</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/inventario</span></div>
+      <div class="win-title mono">Ferretería Luminex — Actualizar stock</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Vendedor</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a class="on" href="#">Inventario</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">VENDEDOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / inventario</span><span class="mono">VENDEDOR</span></div>
+          <div class="body">
+            <h1 class="pt">Inventario</h1>
+            <p class="ps">Actualiza stock y monitorea alertas de stock mínimo</p>
+            <div class="ovl">
+              <div class="mdl narrow">
+                <div class="mdl-hd"><span>Actualizar stock: XXXXX</span><span class="x">✕</span></div>
+                <div class="mdl-bd">
+                  <div class="f" style="margin-bottom:8px;"><label>Stock actual</label><div class="ctl w mono">999</div></div>
+                  <div class="f" style="margin-bottom:8px;"><label>Stock mínimo</label><div class="ctl w mono">99</div></div>
+                  <div class="f" style="margin-bottom:8px;"><label>Ubicación</label><div class="ctl w sel"><span>Estante A1</span><i>▾</i></div></div>
+                  <p class="note" style="font-style:normal;">El sistema registra un movimiento de inventario y escribe la alerta automáticamente si el stock queda por debajo del mínimo.</p>
+                </div>
+                <div class="mdl-ft"><span class="btn">Cancelar</span><span class="btn solid">Guardar</span></div>
+              </div>
+            </div>
+            <p class="note">«Ubicación» ofrece: Sin asignar, Estante A1, Estante A2, Estante B1, Estante B2, Estante C1 y Bodega.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

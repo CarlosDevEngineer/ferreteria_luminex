@@ -1,0 +1,10 @@
+import { redirect } from "next/navigation";
+
+import { getSession } from "@/lib/auth";
+import { roleArea } from "@/lib/roles";
+
+export default async function DashboardIndex() {
+  const session = await getSession();
+  if (!session) redirect("/login");
+  redirect(`/dashboard/${roleArea(session.rol)}`);
+}

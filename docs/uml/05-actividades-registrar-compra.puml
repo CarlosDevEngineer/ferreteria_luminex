@@ -1,0 +1,83 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE ACTIVIDADES - REGISTRAR COMPRA
+' Cubre RF-016 y RF-018
+' Implementado en: app/api/compras/route.ts (POST)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #EEF4F5
+skinparam ActivityBorderColor #0A4453
+skinparam ActivityFontColor #0A0A0A
+skinparam ArrowColor #0A4453
+skinparam ArrowFontColor #0A0A0A
+skinparam NoteBackgroundColor #B0CE1D
+skinparam NoteBorderColor #748713
+skinparam NoteFontColor #0A0A0A
+
+start
+
+:Entrar al módulo de Compras;
+:Seleccionar el proveedor;
+
+if (¿Proveedor seleccionado?) then (no)
+  :Mostrar "Selecciona un proveedor";
+  stop
+else (sí)
+endif
+
+:Consultar si el proveedor\nexiste y está activo;
+
+if (¿Proveedor válido?) then (no)
+  :Mostrar "Proveedor inválido";
+  stop
+else (sí)
+endif
+
+:Ingresar el número de factura\no comprobante (opcional);
+
+while (¿Desea agregar más productos?) is (sí)
+  :Agregar producto con su cantidad\ny precio de compra;
+  repeat
+    :Ingresar cantidad y precio;
+    if (¿Cantidad y precio\nmayores a cero?) then (no)
+      :Mostrar "Cada ítem requiere producto,\ncantidad y precio de compra válidos";
+    else (sí)
+      :Aceptar el ítem;
+    endif
+  repeat while (¿Ítem válido?) is (no)
+  :Agregar el producto al detalle;
+endwhile (no)
+
+if (¿El detalle tiene productos?) then (no)
+  :Mostrar "Agrega al menos un producto\na la compra";
+  stop
+else (sí)
+endif
+
+:Aplicar descuento global (opcional);
+:Calcular subtotal, descuento y total;
+
+partition "Transacción" {
+  :Registrar la cabecera de la compra;
+  :Registrar el detalle de la compra;
+  while (¿Quedan productos por procesar?) is (sí)
+    if (¿El producto ya tiene inventario?) then (sí)
+      :Incrementar el stock del producto;
+    else (no)
+      :Crear el inventario del producto\ncon la cantidad comprada;
+    endif
+    :Registrar movimiento de ENTRADA\n"Compra a proveedor";
+  endwhile (no)
+  :Confirmar la transacción;
+}
+
+partition "Si algo falla" {
+  :Deshacer todos los cambios\n(el stock no se modifica);
+}
+
+:Mostrar la compra registrada\ncon el stock actualizado;
+stop
+
+@enduml

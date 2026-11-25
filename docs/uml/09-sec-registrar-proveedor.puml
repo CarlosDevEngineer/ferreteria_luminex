@@ -1,0 +1,103 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - REGISTRAR PROVEEDOR
+' Cubre RF-017
+' Implementado en: app/api/proveedores/route.ts (POST)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Administrador" as A
+boundary "Formulario Nuevo Proveedor\n(ProveedoresTable.tsx)" as UI
+control "API Proveedores\nPOST /api/proveedores" as API
+control "Control de Acceso\nrequireSession()" as SEC
+control "Prisma ORM" as PR
+database "PostgreSQL\ntabla proveedores" as DB
+
+A -> UI : Completa razón social, NIT,\ncontacto, teléfono, correo, dirección
+activate UI
+UI -> API : POST /api/proveedores\n{ razon_social, nit, contacto, ... }
+activate API
+
+API -> SEC : requireSession()
+activate SEC
+SEC -> SEC : Verifica cookie y token de sesión
+SEC --> API : session | error 401
+deactivate SEC
+
+alt Sin sesión válida
+  API --> UI : 401 "No autorizado"
+  deactivate API
+  UI --> A : Redirige a /login
+
+else Sesión válida
+  API -> API : Normaliza los campos\n(campos vacíos se guardan como null)
+
+  alt La razón social está vacía
+    API --> UI : 400 "La razón social es obligatoria"
+    deactivate API
+    UI --> A : Muestra mensaje de error
+
+  else Razón social válida
+    API -> PR : proveedores.create({ ... })
+    activate PR
+    PR -> DB : INSERT INTO proveedores\n(razon_social, contacto, nit,\ntelefono, correo, direccion, estado)
+    activate DB
+    DB --> PR : proveedor creado (id_proveedor)
+    deactivate DB
+    PR --> API : proveedor
+    deactivate PR
+
+    API --> UI : 201 { ok: true, proveedor }
+    deactivate API
+
+    UI -> API : GET /api/proveedores?q=
+    activate API
+    API -> PR : proveedores.findMany({ include: _count.compras })
+    activate PR
+    PR -> DB : SELECT proveedores + nº de compras
+    activate DB
+    DB --> PR : listado
+    deactivate DB
+    PR --> API : proveedores
+    deactivate PR
+    API --> UI : 200 { proveedores }
+    deactivate API
+
+    UI --> A : Muestra el proveedor en la tabla
+  end
+end
+
+deactivate UI
+
+note right of A
+  El proveedor registrado queda
+  disponible para ser seleccionado
+  al registrar una compra (RF-016).
+end note
+
+@enduml

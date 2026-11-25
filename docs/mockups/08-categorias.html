@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 7 - Categorias | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 7 — Categorías</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframes de clasificación de productos</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 7.1.</b> <span>Listado y búsqueda de categorías (</span><span class="mono">/dashboard/categorias</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/categorias</span></div>
+      <div class="win-title mono">Ferretería Luminex — Categorías</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a class="on" href="#">Categorías</a>
+            <a href="#">Compras</a><a href="#">Proveedores</a><a href="#">Usuarios</a><a href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / categorias</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Categorías</h1>
+            <p class="ps">Clasifica los productos del catálogo</p>
+
+            <div class="bar">
+              <div class="f"><label>Buscar</label><div class="ctl w">Buscar categoría…</div></div>
+              <div class="sp"></div>
+              <span class="btn solid">+ Nueva categoría</span>
+            </div>
+
+            <table class="t">
+              <thead>
+                <tr><th>Categoría</th><th>Descripción</th><th class="r">Productos</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>XXXXX</td><td>XXXXX</td><td class="r mono">99</td>
+                  <td><span class="bdg">Activa</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Desactivar</span></td>
+                </tr>
+                <tr class="alt">
+                  <td>XXXXX</td><td>XXXXX</td><td class="r mono">99</td>
+                  <td><span class="bdg">Activa</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Desactivar</span></td>
+                </tr>
+                <tr>
+                  <td>XXXXX</td><td class="mono">—</td><td class="r mono">0</td>
+                  <td><span class="bdg">Inactiva</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Activar</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">La búsqueda filtra por nombre y descripción. La columna «Productos» muestra la cantidad de productos asociados a la categoría. Este módulo es de acceso exclusivo del administrador.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 7.2.</b> <span>Formulario de registro de categoría.</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/categorias</span></div>
+      <div class="win-title mono">Ferretería Luminex — Nueva categoría</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a class="on" href="#">Categorías</a>
+            <a href="#">Compras</a><a href="#">Proveedores</a><a href="#">Usuarios</a><a href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / categorias</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Categorías</h1>
+            <p class="ps">Clasifica los productos del catálogo</p>
+            <div class="ovl">
+              <div class="mdl narrow">
+                <div class="mdl-hd"><span>Nueva categoría</span><span class="x">✕</span></div>
+                <div class="mdl-bd">
+                  <div class="f" style="margin-bottom:8px;"><label>Nombre</label><div class="ctl w">XXXXX</div></div>
+                  <div class="f"><label>Descripción</label><div class="ctl w ta"></div></div>
+                </div>
+                <div class="mdl-ft"><span class="btn">Cancelar</span><span class="btn solid">Guardar</span></div>
+              </div>
+            </div>
+            <p class="note">El nombre es obligatorio y no puede repetirse. La descripción es opcional. El formulario de edición («Editar categoría») presenta los mismos campos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

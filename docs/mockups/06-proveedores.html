@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 5 - Proveedores | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 5 — Proveedores</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframes de gestión de proveedores</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 5.1.</b> <span>Listado y búsqueda de proveedores (</span><span class="mono">/dashboard/proveedores</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/proveedores</span></div>
+      <div class="win-title mono">Ferretería Luminex — Proveedores</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a href="#">Categorías</a>
+            <a href="#">Compras</a><a class="on" href="#">Proveedores</a>
+            <a href="#">Usuarios</a><a href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / proveedores</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Proveedores</h1>
+            <p class="ps">Administra la información de tus proveedores</p>
+
+            <div class="bar">
+              <div class="f"><label>Buscar</label><div class="ctl w">Buscar por razón social, NIT o contacto…</div></div>
+              <div class="sp"></div>
+              <span class="btn solid">+ Nuevo proveedor</span>
+            </div>
+
+            <table class="t">
+              <thead>
+                <tr><th>Razón social</th><th>Contacto</th><th>NIT</th><th>Teléfono</th><th>Correo</th><th class="r">Compras</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>XXXXX S.R.L.</td><td>XXXXX XXXXX</td><td class="mono">9999999</td><td class="mono">9999999</td>
+                  <td class="mono">XXXXX@XXXXX.com</td><td class="r mono">99</td>
+                  <td><span class="bdg">Activo</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Desactivar</span></td>
+                </tr>
+                <tr class="alt">
+                  <td>XXXXX S.R.L.</td><td>XXXXX XXXXX</td><td class="mono">9999999</td><td class="mono">9999999</td>
+                  <td class="mono">—</td><td class="r mono">99</td>
+                  <td><span class="bdg">Activo</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Desactivar</span></td>
+                </tr>
+                <tr>
+                  <td>XXXXX S.R.L.</td><td class="mono">—</td><td class="mono">—</td><td class="mono">—</td>
+                  <td class="mono">—</td><td class="r mono">0</td>
+                  <td><span class="bdg">Inactivo</span></td>
+                  <td><span class="btn sm">Editar</span><span class="btn sm">Activar</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">La búsqueda filtra por razón social, NIT y contacto. La columna «Compras» muestra la cantidad de compras asociadas al proveedor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 5.2.</b> <span>Formulario de registro de proveedor.</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/proveedores</span></div>
+      <div class="win-title mono">Ferretería Luminex — Nuevo proveedor</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Administrador</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a><a href="#">Categorías</a>
+            <a href="#">Compras</a><a class="on" href="#">Proveedores</a>
+            <a href="#">Usuarios</a><a href="#">Reportes</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">ADMINISTRADOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / proveedores</span><span class="mono">ADMINISTRADOR</span></div>
+          <div class="body">
+            <h1 class="pt">Proveedores</h1>
+            <p class="ps">Administra la información de tus proveedores</p>
+            <div class="ovl">
+              <div class="mdl">
+                <div class="mdl-hd"><span>Nuevo proveedor</span><span class="x">✕</span></div>
+                <div class="mdl-bd">
+                  <div class="grid2">
+                    <div class="f full"><label>Razón social</label><div class="ctl w">XXXXX S.R.L.</div></div>
+                    <div class="f"><label>Contacto</label><div class="ctl w">XXXXX XXXXX</div></div>
+                    <div class="f"><label>NIT</label><div class="ctl w mono">9999999</div></div>
+                    <div class="f"><label>Teléfono</label><div class="ctl w mono">9999999</div></div>
+                    <div class="f"><label>Correo</label><div class="ctl w mono">XXXXX@XXXXX.com</div></div>
+                    <div class="f full"><label>Dirección</label><div class="ctl w">XXXXX</div></div>
+                  </div>
+                </div>
+                <div class="mdl-ft"><span class="btn">Cancelar</span><span class="btn solid">Guardar</span></div>
+              </div>
+            </div>
+            <p class="note">Solo «Razón social» es obligatoria. El formulario de edición («Editar proveedor») presenta exactamente los mismos campos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

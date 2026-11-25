@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 2 - Panel principal (Vendedor) | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 2 — Panel principal · Vendedor</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframe del panel de ventas del día</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 2.2.</b> <span>Panel principal del vendedor (</span><span class="mono">/dashboard/vendedor</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="win-url mono">localhost:3000/dashboard/vendedor</span>
+      </div>
+      <div class="win-title mono">Ferretería Luminex — Panel de ventas</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Vendedor</div>
+          <div class="nav">
+            <a class="on" href="#">Inicio</a>
+            <a href="#">Ventas</a>
+            <a href="#">Productos</a>
+            <a href="#">Clientes</a>
+            <a href="#">Inventario</a>
+          </div>
+          <div class="side-foot">
+            <div><b>XXXXX XXXXX</b></div>
+            <div class="mono">VENDEDOR</div>
+            <div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="top">
+            <span class="mono">Módulo: Dashboard / vendedor</span>
+            <span class="mono">VENDEDOR</span>
+          </div>
+          <div class="body">
+            <h1 class="pt">Hola, XXXXX</h1>
+            <p class="ps">Panel de ventas del día</p>
+
+            <div class="stats" style="grid-template-columns: repeat(4, 1fr); margin-bottom:16px;">
+              <div class="st"><div class="l">Ventas de hoy</div><div class="v mono">99</div></div>
+              <div class="st"><div class="l">Ingresos de hoy</div><div class="v mono">Bs 9999999,99</div></div>
+              <div class="st"><div class="l">Ventas totales</div><div class="v mono">9999</div></div>
+              <div class="st"><div class="l">Clientes</div><div class="v mono">9999</div></div>
+              <div class="st"><div class="l">Productos activos</div><div class="v mono">9999</div><div class="h">99 con stock bajo</div></div>
+            </div>
+
+            <p class="sec">Últimas ventas</p>
+            <div class="list">
+              <div><span>XXXXX XXXXX</span><span class="mono">Bs 9999999,99</span></div>
+              <div><span class="mono" style="font-size:10px; color:#000;">99/99/9999 99:99</span><span class="mono">Bs 9999999,99</span></div>
+              <div><span>Cliente ocasional</span><span class="mono">Bs 9999999,99</span></div>
+              <div><span>XXXXX XXXXX</span><span class="mono">Bs 9999999,99</span></div>
+              <div><span>XXXXX XXXXX</span><span class="mono">Bs 9999999,99</span></div>
+            </div>
+            <p class="note">La sección «Últimas ventas» muestra solo las cinco ventas más recientes. Cada registro indica el nombre del cliente (o «Cliente ocasional»), la fecha y el importe. No existen botones de acción en esta vista.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

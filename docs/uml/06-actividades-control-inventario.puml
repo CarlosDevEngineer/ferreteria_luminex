@@ -1,0 +1,64 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE ACTIVIDADES - CONTROL DE INVENTARIO Y ALERTAS DE MÍNIMO
+' Cubre RF-004
+' Implementado en: app/dashboard/inventario, app/api/inventario/[id]
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #EEF4F5
+skinparam ActivityBorderColor #0A4453
+skinparam ActivityFontColor #0A0A0A
+skinparam ArrowColor #0A4453
+skinparam ArrowFontColor #0A0A0A
+skinparam NoteBackgroundColor #B0CE1D
+skinparam NoteBorderColor #748713
+skinparam NoteFontColor #0A0A0A
+
+start
+
+:Entrar al módulo de Inventario;
+:Consultar los productos con su\nstock actual, stock mínimo y ubicación;
+:Mostrar el estado de cada producto;
+
+while (¿Hay productos por revisar?) is (sí)
+  :Revisar el stock del producto;
+
+  if (¿Stock actual menor o igual\na stock mínimo?) then (sí)
+    :Marcar el producto como\na stock bajo (etiqueta roja);
+    :Mostrar el mínimo requerido\npara la reposición;
+
+    if (¿Se debe reponer?) then (sí)
+      :Registrar una compra al proveedor\npara reponer el stock;
+      :El stock se incrementa automáticamente;
+    else (no)
+      :Definir la reposición\na realizar purchases;
+    endif
+
+  else (no)
+    :Mostrar el producto\ncon stock suficiente;
+  endif
+
+  if (¿Se requiere corregir el stock?) then (sí)
+    :Registrar el ajuste con su motivo;
+    :Actualizar la fecha de modificación;
+  else (no)
+  endif
+
+  :Revisar el siguiente producto;
+endwhile (no)
+
+:Generar el reporte de inventario;
+stop
+
+note right
+  Cada cambio de stock queda registrado
+  en la tabla movimientos_inventario
+  como ENTRADA o SALIDA, con su fecha,
+  cantidad, motivo y usuario responsable.
+  Esto permite la trazabilidad de las
+  existencias (RNF-005).
+end note
+
+@enduml

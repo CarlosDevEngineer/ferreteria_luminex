@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Pruebas de Software &mdash; Ferreteria Luminex ERP</title>
+<style>
+  :root {
+    --tinta: #16202c;
+    --tinta-suave: #4a5b6e;
+    --linea: #d5dde5;
+    --fondo: #f4f6f9;
+    --papel: #ffffff;
+    --acento: #0f4c81;
+    --acento-suave: #e8eff6;
+    --cb: #1b5e20;
+    --cb-fondo: #e6f4e7;
+    --cn: #a03a00;
+    --cn-fondo: #fdece0;
+    --ok: #0b6b3a;
+    --codigo: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .hoja {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 56px 72px;
+    background: var(--papel);
+    box-shadow: 0 0 0 1px var(--linea), 0 2px 18px rgba(20, 40, 60, .06);
+  }
+  header.portada { border-bottom: 3px solid var(--acento); padding-bottom: 24px; margin-bottom: 32px; }
+  .kicker { text-transform: uppercase; letter-spacing: .18em; font-size: 12px; color: var(--acento); font-weight: 700; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 10px 0 6px; }
+  .subtitulo { font-size: 17px; color: var(--tinta-suave); margin: 0 0 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--tinta-suave); }
+  .meta span strong { color: var(--tinta); font-weight: 600; }
+  h2 {
+    font-size: 22px; margin: 44px 0 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--linea); color: var(--acento); scroll-margin-top: 16px;
+  }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  h4 { font-size: 15px; margin: 18px 0 6px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .06em; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0 10px 4px; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code {
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 13.5px; background: var(--codigo);
+    border: 1px solid var(--linea); border-radius: 4px; padding: 1px 5px;
+  }
+  pre {
+    background: var(--codigo); border: 1px solid var(--linea); border-left: 4px solid var(--acento);
+    border-radius: 6px; padding: 14px 16px; overflow-x: auto; margin: 14px 0;
+  }
+  pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  caption { caption-side: top; text-align: left; font-size: 13px; color: var(--tinta-suave); padding-bottom: 6px; }
+  th, td { border: 1px solid var(--linea); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  .etiqueta {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    padding: 2px 8px; border-radius: 10px; white-space: nowrap;
+  }
+  .etiqueta.cb { background: var(--cb-fondo); color: var(--cb); border: 1px solid #b6d9ba; }
+  .etiqueta.cn { background: var(--cn-fondo); color: var(--cn); border: 1px solid #f0c6a6; }
+  .etiqueta.ok { background: #e6f4e7; color: var(--ok); border: 1px solid #b6d9ba; }
+  .etiqueta.info { background: var(--acento-suave); color: var(--acento); border: 1px solid #c3d7e8; }
+  .nota, .aviso, .tip {
+    border-radius: 6px; padding: 12px 16px; margin: 16px 0; font-size: 14.5px;
+    border: 1px solid var(--linea); border-left-width: 4px; background: #fbfcfe;
+  }
+  .nota { border-left-color: var(--acento); }
+  .aviso { border-left-color: #b8860b; background: #fdf8ec; }
+  .tip { border-left-color: var(--ok); background: #f1f8f3; }
+  .nota p:first-child, .aviso p:first-child, .tip p:first-child { margin-top: 0; }
+  .nota p:last-child, .aviso p:last-child, .tip p:last-child { margin-bottom: 0; }
+  nav.indice {
+    background: #fbfcfe; border: 1px solid var(--linea); border-radius: 8px;
+    padding: 18px 24px; margin: 0 0 12px;
+  }
+  nav.indice h2 { margin: 0 0 10px; font-size: 18px; border: 0; padding: 0; }
+  nav.indice ol { margin: 0; }
+  nav.indice > ol { columns: 2; column-gap: 36px; }
+  nav.indice li { break-inside: avoid; }
+  nav.indice a { color: var(--acento); text-decoration: none; }
+  nav.indice a:hover { text-decoration: underline; }
+  .rejilla { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+  .tarjeta {
+    flex: 1 1 200px; border: 1px solid var(--linea); border-radius: 8px;
+    padding: 14px 16px; background: #fbfcfe;
+  }
+  .tarjeta .cifra { font-size: 26px; font-weight: 700; color: var(--acento); line-height: 1.1; }
+  .tarjeta .rotulo { font-size: 12.5px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .06em; }
+  .ficha { border: 1px solid var(--linea); border-radius: 8px; padding: 0; margin: 18px 0; overflow: hidden; }
+  .ficha > header {
+    background: var(--acento-suave); border-bottom: 1px solid var(--linea);
+    padding: 10px 16px; font-weight: 600; color: var(--acento);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  .ficha > div { padding: 14px 16px; }
+  .ficha dt { font-weight: 600; font-size: 13px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .04em; margin-top: 10px; }
+  .ficha dt:first-child { margin-top: 0; }
+  .ficha dd { margin: 2px 0 0; }
+  footer.pie {
+    margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--linea);
+    font-size: 13px; color: var(--tinta-suave);
+  }
+  @media print {
+    body { background: #fff; font-size: 11.5pt; }
+    .hoja { max-width: none; box-shadow: none; padding: 0; }
+    h2 { page-break-after: avoid; }
+    pre, table, .ficha, .nota, .aviso, .tip { page-break-inside: avoid; }
+    nav.indice a { color: inherit; text-decoration: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #666; }
+  }
+  @media (max-width: 760px) {
+    .hoja { padding: 28px 18px 48px; }
+    nav.indice > ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="portada">
+  <p class="kicker">Proyecto de grado &middot; ingeniería de software</p>
+  <h1>Guía de pruebas de software</h1>
+  <p class="subtitulo">Pruebas de caja blanca y caja negra sobre la API del ERP Ferreteria Luminex &mdash; teoría, catálogo de casos, ejecución y resultados</p>
+  <div class="meta">
+    <span><strong>Sistema:</strong> Ferreteria Luminex ERP (Next.js 16 &middot; Prisma 6 &middot; PostgreSQL)</span>
+    <span><strong>Pruebas:</strong> 17 casos en 7 archivos</span>
+    <span><strong>Estado:</strong> 17 aprobadas, 0 fallidas</span>
+    <span><strong>Documento:</strong> docs/pruebas/GUIA-PRUEBAS.html</span>
+  </div>
+</header>
+
+<nav class="indice">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#objetivo">Objetivo y alcance</a></li>
+    <li><a href="#teoría">Marco teórico: caja blanca y caja negra</a></li>
+    <li><a href="#diseño">Diseño de los casos de prueba</a></li>
+    <li><a href="#herramientas">Herramientas y entorno de ejecución</a></li>
+    <li><a href="#arnés">Arquitectura del arnés de pruebas</a></li>
+    <li><a href="#catálogo">Catálogo de pruebas por módulo</a></li>
+    <li><a href="#receta">Receta para escribir una prueba nueva</a></li>
+    <li><a href="#ejecución">Ejecución e interpretación de resultados</a></li>
+    <li><a href="#resultados">Resultados obtenidos y cobertura</a></li>
+    <li><a href="#defectos">Defectos detectados y corregidos</a></li>
+    <li><a href="#limitaciones">Limitaciones y trabajo futuro</a></li>
+    <li><a href="#anexos">Anexos: comandos, archivos y glosario</a></li>
+  </ol>
+</nav>
+
+<main>
+<h2 id="objetivo">1. Objetivo y alcance</h2>
+
+<p>Este documento explica, en forma teórica y práctica, cómo se diseñó y se ejecuta la batería de pruebas del sistema ERP Ferreteria Luminex. Su propósito es triple:</p>
+
+<ul>
+  <li><strong>Sustentar metodológicamente</strong> el uso de pruebas de caja blanca y de caja negra en un proyecto real, distinguiendo que aporta cada enfoque y por qué se combinan.</li>
+  <li><strong>Documentar el catálogo</strong> de casos implementados: 14 pruebas referenciadas en las fichas por módulo (una de caja blanca y una de caja negra para cada uno de los siete módulos) más 3 pruebas adicionales de control de acceso, para un total de <strong>17 pruebas</strong>.</li>
+  <li><strong>Enseñar el procedimiento</strong> necesario para reproducir, ampliar y mantener la suite: comandos de ejecución, convenciones de código, técnicas de aislamiento de dependencias y pasos para redactar una prueba nueva.</li>
+</ul>
+
+<p>El alcance funcional comprende los siete módulos operativos del sistema:</p>
+
+<div class="rejilla">
+  <div class="tarjeta"><div class="cifra">7</div><div class="rotulo">módulos</div></div>
+  <div class="tarjeta"><div class="cifra">14</div><div class="rotulo">Pruebas en fichas</div></div>
+  <div class="tarjeta"><div class="cifra">3</div><div class="rotulo">Pruebas adicionales</div></div>
+  <div class="tarjeta"><div class="cifra">17</div><div class="rotulo">Total de pruebas</div></div>
+  <div class="tarjeta"><div class="cifra">2.45 s</div><div class="rotulo">Duración de la suite</div></div>
+</div>
+
+<p>Quedan fuera de esta suite automatizada las interfaces de usuario, la autenticación real con JWT, las rutas de reportes y los endpoints de actualización y borrado por identificador (<code>[id]</code>) de los módulos, por las razones justificadas en la sección 11.</p>
+
+<h2 id="teoría">2. Marco teórico: caja blanca y caja negra</h2>
+
+<h3>2.1 Pruebas de caja negra</h3>
+
+<p>La prueba de caja negra verifica el comportamiento observable del sistema a partir de su especificación, sin inspeccionar su código interno. La relación entre entrada y salida debe cumplir la especificación, pero el mecanismo que produce esa relación es irrelevante para el criterio de aceptación. En este proyecto la frontera de caja negra es la <strong>Interfaz HTTP</strong>: cada manejador de ruta de <code>app/api</code> se invoca directamente con una petición construida en memoria y se examina la <code>Response</code> resultante.</p>
+
+<p>Sus principales técnicas de diseño son:</p>
+
+<table>
+  <caption>Tabla 1. Técnicas de diseño de caja negra y su aplicación en el proyecto.</caption>
+  <thead>
+    <tr><th>Técnica</th><th>Descripción</th><th>Ejemplo en esta suite</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Análisis de clases de equivalencia</td>
+      <td>Se particiona el dominio de entrada en conjuntos de valores respecto de los cuales el comportamiento esperado es el mismo, y se prueba un representante de cada conjunto.</td>
+      <td>En <code>cantidad</code> se distinguen los conjuntos válido (mayor que cero) e inválido (cero, negativo, no numérico). Un solo caso por conjunto.</td>
+    </tr>
+    <tr>
+      <td>Análisis de valores límite</td>
+      <td>Se concentran los casos en los límites de cada partición, donde el error es más probable.</td>
+      <td>Stock disponible igual a la cantidad solicitada (acepta) frente a stock disponible en unidades menos (rechaza con 400).</td>
+    </tr>
+    <tr>
+      <td>Análisis de casos de uso</td>
+      <td>Se derivan casos de los flujos reales de negocio y de sus variantes.</td>
+      <td>Alta de usuario, registro de venta, ajuste manual de existencias, compra a proveedor.</td>
+    </tr>
+    <tr>
+      <td>Predicados y reglas de negocio</td>
+      <td>Se comprueban las reglas de decisión y los mensajes de error publicados por la API.</td>
+      <td>Descuento saturado con <code>Math.min</code> y total no negativo con <code>Math.max(0, ...)</code>.</td>
+    </tr>
+    <tr>
+      <td>Pruebas de robustez</td>
+      <td>Se introducen entradas inválidas, incompletas o de tipo inesperado para comprobar que el sistema no colapsa.</td>
+      <td>Cuerpo vacío, lista de ítems vacía, nombre formado solo por espacios, valor numérico no finito.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.2 Pruebas de caja blanca</h3>
+
+<p>La prueba de caja blanca utiliza el conocimiento de la estructura interna del módulo para construir casos que ejerciten caminos, decisiones y puntos de flujo concretos del código. El criterio ya no es la especificación sino la estructura: se busca alcanzar la mayor cobertura posible de los elementos que la componen.</p>
+
+<table>
+  <caption>Tabla 2. Criterios de cobertura de caja blanca y cómo se miden en este proyecto.</caption>
+  <thead>
+    <tr><th>Criterio</th><th>Qué mide</th><th>Uso en la suite</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cobertura de sentencias</td><td>Proporción de instrucciones ejecutables que se ejecutaron al menos una vez.</td><td>Métrica global reportada por el proveedor v8.</td></tr>
+    <tr><td>Cobertura de decisiones (ramas)</td><td>Proporción de ramas condicionales en que se evaluaron tanto la condición verdadera como la falsa.</td><td>Es la métrica más informativa en este código, porque la lógica de negocio está concentrada en <code>if</code>, <code>Math.min</code>, <code>Math.max</code> y el operador ternario.</td></tr>
+    <tr><td>Cobertura de funciones</td><td>Proporción de funciones, métodos y constructores invocados.</td><td>Permite detectar funciones muertas o paths de código nunca alcanzados.</td></tr>
+    <tr><td>Cobertura de líneas</td><td>Proporción de líneas ejecutables cubiertas.</td><td>Incluida en el informe por completitud.</td></tr>
+    <tr><td>Flujo de datos</td><td>Seguimiento de la definición y el uso de variables para justificar casos centrados en valores concretos.</td><td>Aplicado al fijar el reloj en 2026-03-15 para que el correlativo sea determinista.</td></tr>
+    <tr><td>Orden de invocaciones</td><td>Verificación de la secuencia en que se ejecutan llamadas críticas.</td><td>Se comprueba que el lock se tome <em>antes</em> del conteo y que el conteo ocurra <em>antes</em> del INSERT.</td></tr>
+  </tbody>
+</table>
+
+<h3>2.3 Combinación de ambos enfoques</h3>
+
+<div class="nota">
+  <p><strong>Por qué se combinan.</strong> La caja negra sola puede dejar sin ejercitar ramas internas, y la caja blanca sola produce casos acoplados a la implementación, frágiles ante cualquier refactorización y orientados al código en lugar del comportamiento. En esta suite cada módulo recibe exactamente una prueba de cada tipo: la de caja blanca verifica la regla de cálculo o la rama interna concreta, y la de caja negra verifica la frontera (código de estado, mensaje de error y ausencia de efectos secundarios). Esta combinación reduce el riesgo de que un cambio de implementación invalide la suite y garantiza que cada caso tenga un criterio de aceptación observable.</p>
+</div>
+
+<h2 id="diseño">3. Diseño de los casos de prueba</h2>
+
+<h3>3.1 Plantilla de cada prueba</h3>
+
+<p>Las 14 pruebas de las fichas siguen una plantilla homogénea, lo que permite comparar y auditar los casos de forma uniforme:</p>
+
+<table>
+  <thead><tr><th>Campo</th><th>Contenido</th></tr></thead>
+  <tbody>
+    <tr><td>Identificador</td><td>Código estable del tipo <code>CB-Modulo-01</code> o <code>CN-Modulo-01</code>.</td></tr>
+    <tr><td>Módulo</td><td>Usuarios, Clientes, Proveedores, Productos, Compras, Ventas o Inventario.</td></tr>
+    <tr><td>Endpoint</td><td>Método y ruta, por ejemplo <code>POST /api/usuarios</code>.</td></tr>
+    <tr><td>Precondición</td><td>Estado de la sesión simulada y de las dependencias consultadas.</td></tr>
+    <tr><td>Datos de entrada</td><td>Cuerpo JSON literal, con espacios, nulos, vacíos o límites.</td></tr>
+    <tr><td>Resultado esperado</td><td>Código de estado, cuerpo de respuesta y argumentos enviados a la capa de datos.</td></tr>
+    <tr><td>Crítica de caja negra</td><td>Qué entrada verificable comprueba el caso.</td></tr>
+    <tr><td>Rama de caja blanca</td><td>Qué rama, predicado o expresión interna se cubre.</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 Particiones y límites utilizados</h3>
+
+<p>Las tablas siguientes resumen los datos de entrada seleccionados y el motivo técnico de cada elección. Constituyen el fundamento de los casos del catálogo de la sección 6.</p>
+
+<table>
+  <caption>Tabla 3. Clases de equivalencia y valores límite en la validación de entradas.</caption>
+  <thead>
+    <tr><th>Entrada</th><th>Conjunto válido</th><th>Conjuntos inválidos</th><th>Límite empleado</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>cantidad</code> (ítems de venta o compra)</td>
+      <td>Entero mayor que cero</td>
+      <td>Cero, negativo, no numérico, ausente</td>
+      <td>La suite emplea 2 unidades en la venta y 10 en la compra en los caminos aceptados; el límite inferior de una unidad queda como extensión pendiente</td>
+    </tr>
+    <tr>
+      <td><code>stock_actual</code> frente a la cantidad solicitada</td>
+      <td>Disponible mayor o igual a la cantidad</td>
+      <td>Disponible menor a la cantidad</td>
+      <td>La suite ejercita el lado del rechazo: 10 unidades solicitadas con 3 disponibles. El caso exacto, 3 solicitadas y 3 disponibles, es la extensión natural y sigue la misma rama</td>
+    </tr>
+    <tr>
+      <td><code>descuento</code> de línea</td>
+      <td>Cero, o menor que la base imponible de la línea</td>
+      <td>Superior a la base</td>
+      <td>En la venta el descuento de línea es 20 sobre una base de 90; el caso de saturación, descuento igual o mayor que la base, queda como extensión</td>
+    </tr>
+    <tr>
+      <td><code>descuento</code> global</td>
+      <td>Menor o igual al subtotal</td>
+      <td>Superior al subtotal</td>
+      <td>Descuento igual al subtotal: total cero, verificado en CB-Compras-01; nunca total negativo por <code>Math.max(0, ...)</code></td>
+    </tr>
+    <tr>
+      <td>Campos de texto obligatorios</td>
+      <td>Cadena no vacía tras <code>trim</code></td>
+      <td>Cadena nula, ausente o compuesta solo de espacios</td>
+      <td>La cadena <code>"   "</code> colapsa a cadena vacía y dispara el 400</td>
+    </tr>
+    <tr>
+      <td>Campos de texto opcionales</td>
+      <td>Cadena no vacía, que se persiste</td>
+      <td>Cadena vacía, cadena de espacios, <code>null</code></td>
+      <td>Los tres casos se normalizan a <code>null</code> mediante <code>asStr(x) || null</code></td>
+    </tr>
+    <tr>
+      <td><code>usuario</code> y <code>codigo</code></td>
+      <td>Valor no registrado</td>
+      <td>Valor ya existente</td>
+      <td>Conflicto de unicidad: 409 y ninguna escritura</td>
+    </tr>
+    <tr>
+      <td>Sesión</td>
+      <td>Rol con permiso sobre el recurso</td>
+      <td>Sesión ausente; rol sin permiso</td>
+      <td>Ausente: 401; rol insuficiente: 403; suficiente: 200 o 201</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3.3 Criterio de no negociación: ausencia de efectos secundarios</h3>
+
+<div class="aviso">
+  <p>En todas las pruebas de caja negra se exige además que las llamadas que <em>no</em> deben ocurrir no ocurran. Por ejemplo, ante un stock insuficiente no basta con afirmar que la respuesta es 400: se verifica que no se contó el correlativo, que no se abrió transacción y que no se modificó el inventario. Esta exigencia es la que convierte una prueba de caja blanca en una prueba de caja negra creible, porque demuestra que el rechazo se produce antes de cualquier efecto irreversible.</p>
+</div>
+
+<h2 id="herramientas">4. Herramientas y entorno de ejecución</h2>
+
+<p>La suite se ejecuta sobre las siguientes herramientas, todas declaradas en <code>package.json</code>:</p>
+
+<table>
+  <caption>Tabla 4. Herramientas de prueba y función dentro del proyecto.</caption>
+  <thead><tr><th>Herramienta</th><th>Versión</th><th>Uso</th></tr></thead>
+  <tbody>
+    <tr><td>Vitest</td><td>3.2.7</td><td>Ejecución de pruebas, simulaciones (<code>vi.fn</code>, <code>vi.mock</code>), agrupamiento y temporizadores falsos.</td></tr>
+    <tr><td>@vitest/coverage-v8</td><td>3.2.7</td><td>Medición de cobertura mediante el motor v8 de instrumentación de V8.</td></tr>
+    <tr><td>TypeScript</td><td>5.x</td><td>Verificación de tipos de los manejadores y de la propia suite.</td></tr>
+    <tr><td>ESLint</td><td>9.x</td><td>Análisis estático de código fuente y de pruebas.</td></tr>
+    <tr><td>Prisma Client</td><td>6.19.3</td><td>Simulado en la suite unitaria; real en el script de verificación de concurrencia.</td></tr>
+    <tr><td>bcryptjs</td><td>3.0.3</td><td>Usado por la prueba de alta de usuario para verificar el hash con <code>bcrypt.compare</code>.</td></tr>
+    <tr><td>vite-tsconfig-paths</td><td>5.1.4</td><td>Resuelve el alias <code>@</code> declarado en <code>tsconfig.json</code> dentro del arnés de pruebas.</td></tr>
+  </tbody>
+</table>
+
+<h3>4.1 Configuración de Vitest</h3>
+
+<p>El archivo <code>vitest.config.ts</code> controla el descubrimiento de pruebas, el entorno de ejecución y la instrumentación de cobertura:</p>
+
+<pre><code>import { fileURLToPath } from "node:url";
+
+import { defineConfig } from "vitest/config";
+import tsconfigPaths from "vite-tsconfig-paths";
+
+export default defineConfig({
+  plugins: [tsconfigPaths()],
+  resolve: {
+    alias: {
+      "server-only": fileURLToPath(new URL("./tests/stubs/server-only.ts", import.meta.url)),
+    },
+  },
+  test: {
+    environment: "node",
+    include: ["tests/**/*.test.ts"],
+    globals: false,
+    coverage: {
+      provider: "v8",
+      include: ["app/api/**/*.ts", "lib/**/*.ts"],
+      reporter: ["text", "json-summary", "html"],
+    },
+  },
+});</code></pre>
+
+<h4>Decisiones de configuración y su justificación</h4>
+
+<table>
+  <thead><tr><th>Opción</th><th>Valor</th><th>Motivo</th></tr></thead>
+  <tbody>
+    <tr><td><code>environment</code></td><td><code>node</code></td><td>Los manejadores son de servidor y dependen de <code>Request</code>, <code>Response</code>, <code>URL</code> y del motor de base de datos. No se requiere DOM.</td></tr>
+    <tr><td><code>include</code></td><td><code>tests/**/*.test.ts</code></td><td>Confinación de la suite a la carpeta de pruebas, evitando descubrir archivos de aplicación o de generación de recursos.</td></tr>
+    <tr><td><code>globals</code></td><td><code>false</code></td><td>Se exige importar <code>describe</code>, <code>it</code>, <code>expect</code> y <code>vi</code> desde <code>vitest</code>, lo que hace explícita la dependencia y evita colisiones de nombres con los símbolos de la aplicación.</td></tr>
+    <tr><td>Alias <code>server-only</code></td><td><code>tests/stubs/server-only.ts</code></td><td>El módulo <code>server-only</code> lanza una excepción por diseño cuando se importa fuera del empaquetador de Next. El stub lo sustituye por un módulo vacío para permitir las pruebas del arnés.</td></tr>
+    <tr><td>Alias <code>@</code></td><td>Vía <code>vite-tsconfig-paths</code></td><td>Las pruebas importan los manejadores con la misma ruta lógica que el código de aplicación, sin rutas relativas frágiles.</td></tr>
+    <tr><td><code>coverage.provider</code></td><td><code>v8</code></td><td>Instrumentación nativa de V8, sin transformación adicional del código, coherente con el entorno Node.</td></tr>
+    <tr><td><code>coverage.include</code></td><td><code>app/api/**/*.ts</code> y <code>lib/**/*.ts</code></td><td>Se mide exclusivamente la lógica de negocio del servidor. Quedan fuera los componentes de interfaz, que no se prueban en esta suite.</td></tr>
+    <tr><td><code>coverage.reporter</code></td><td><code>text</code>, <code>json-summary</code>, <code>html</code></td><td>Salida en consola para lectura inmediata, resumen legible por máquina e informe navegable con el detalle línea a línea.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="arnés">5. Arquitectura del arnés de pruebas</h2>
+
+<p>La suite no toca la base de datos real ni servidores HTTP. Toda la infraestructura externa se sustituye por dobles de prueba controlados, lo que se conoce como <em>arnés de pruebas</em>. A continuación se describen sus cuatro piezas.</p>
+
+<h3>5.1 Doble de Prisma</h3>
+
+<p>Cada archivo de prueba construye su propio objeto <code>prisma</code> simulado mediante <code>vi.hoisted</code>. Este contenedor se declara con cada modelo reducido a un conjunto de métodos simulados y, en el caso de las ventas, con un doble de la sentencia cruda que toma el lock:</p>
+
+<pre><code>const mocks = vi.hoisted(() =&gt; {
+  const model = () =&gt; ({
+    findMany: vi.fn(),
+    findUnique: vi.fn(),
+    findFirst: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    count: vi.fn(),
+  });
+  const prisma = {
+    usuarios: model(),
+    roles: model(),
+    clientes: model(),
+    proveedores: model(),
+    productos: model(),
+    categorias: model(),
+    inventario: model(),
+    movimientos_inventario: model(),
+    ventas: model(),
+    compras: model(),
+    $transaction: vi.fn(),
+    $executeRaw: vi.fn(),
+  };
+  return { prisma, getSession: vi.fn() };
+});</code></pre>
+
+<div class="nota">
+  <p><strong>Por qué <code>vi.hoisted</code> es obligatorio.</strong> Las llamadas a <code>vi.mock</code> se <em>elevan</em> por encima de los imports: Vitest las ejecuta antes de que se cargue el módulo de pruebas. Si el objeto de dobles se creara en el cuerpo superior del archivo, todavía no existiría cuando Vitest intente inyectarlo. <code>vi.hoisted</code> garantiza que el contenedor se construya antes del levantamiento de los mocks, y por eso los imports de los manejadores se escriben <em>después</em> de las llamadas a <code>vi.mock</code>.</p>
+</div>
+
+<p>Los dobles se inyectan en los módulos de infraestructura y de sesión, y solo entonces se importa el manejador bajo prueba:</p>
+
+<pre><code>vi.mock("@/lib/prisma", () =&gt; ({ prisma: mocks.prisma }));
+vi.mock("@/lib/auth", () =&gt; ({ getSession: mocks.getSession }));
+
+import { POST } from "@/app/api/ventas/route";</code></pre>
+
+<h3>5.2 Sesión simulada</h3>
+
+<p>El arnés no emite ni valida JWT. <code>getSession</code> se resuelve con un objeto plano que representa la sesión, o con <code>null</code> para simular ausencia de sesión. Se definen dos perfiles usados en toda la suite:</p>
+
+<pre><code>const SESSION_ADMIN = {
+  sub: "1",
+  usuario: "admin",
+  nombre: "Ana",
+  apellido: "Torres",
+  rol: "ADMINISTRADOR",
+  id_rol: 1,
+};
+
+const SESSION_VENDEDOR = {
+  sub: "7",
+  usuario: "jramirez",
+  nombre: "Juan",
+  apellido: "Ramirez",
+  rol: "VENDEDOR",
+  id_rol: 2,
+};</code></pre>
+
+<p>Los roles con permiso administrativo se definiron en <code>lib/roles.ts</code> como <code>["ADMINISTRADOR", "ADMINISTRATIVO"]</code>, de modo que un VENDEDOR queda automáticamente fuera del área de administración.</p>
+
+<h3>5.3 Transacción simulada</h3>
+
+<p>Las operaciones de venta, compra, alta de producto y ajuste de inventario se ejecutan dentro de <code>prisma.$transaction</code>. Para que la prueba pueda inspeccionar las llamadas hechas <em>dentro</em> de la transacción, el doble se configura para ejecutarla en línea y devolver el mismo objeto <code>prisma</code> como cliente transaccional:</p>
+
+<pre><code>beforeEach(() =&gt; {
+  vi.clearAllMocks();
+  mocks.prisma.$transaction.mockImplementation(
+    async (cb: (tx: unknown) =&gt; unknown) =&gt; cb(mocks.prisma)
+  );
+});</code></pre>
+
+<p>Con esta configuración, una afirmación sobre <code>ventas.create</code> o <code>inventario.update</code> observa la llamada realizada dentro de la transacción, igual que si se hubiera escrito contra una base de datos. A cambio, la prueba no puede verificar el comportamiento real de reversión de PostgreSQL, limitación que se documenta en la sección 11.</p>
+
+<h3>5.4 Reloj determinista</h3>
+
+<p>El correlativo de facturas incluye el año de emisión. Para que el resultado no dependa de la fecha en que se ejecuta la suite, el reloj se fija antes de cada prueba y se restaura después:</p>
+
+<pre><code>beforeEach(() =&gt; {
+  vi.clearAllMocks();
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-03-15T10:30:00.000Z"));
+});
+
+afterEach(() =&gt; {
+  vi.useRealTimers();
+});</code></pre>
+
+<p>Con este reloj, el prefijo esperado es <code>FV-2026-</code> y el primer correlativo es <code>FV-2026-000001</code>, sin importar el año real de ejecución.</p>
+
+<h3>5.5 Utilidades compartidas</h3>
+
+<p>El archivo <code>tests/harness.ts</code> concentra los constructores de peticiones y la lectura de respuestas, de modo que cada archivo de prueba dedique su extensión a la lógica verificada y no a la infraestructura repetida en cada archivo:</p>
+
+<table>
+  <thead><tr><th>Utilidad</th><th>Propósito</th></tr></thead>
+  <tbody>
+    <tr><td><code>jsonRequest(url, metodo, cuerpo)</code></td><td>Construye un <code>Request</code> con la cabecera <code>content-type: application/json</code> y el cuerpo serializado. Si el cuerpo es <code>undefined</code>, se omite.</td></tr>
+    <tr><td><code>getRequest(url)</code></td><td>Construye un <code>Request</code> de tipo GET sin cuerpo.</td></tr>
+    <tr><td><code>leerJson(res)</code></td><td>Consume la respuesta y devuelve el cuerpo tipado, evitando repetir el <code>as</code> en cada prueba.</td></tr>
+    <tr><td><code>mockSession(getSession, sesion)</code></td><td>Configura la sesión simulada y devuelve el valor para reutilizarlo.</td></tr>
+    <tr><td><code>createHarness()</code></td><td>Fábrica un <code>prisma</code> simulado completo para pruebas que no requieren un contenedor dedicado.</td></tr>
+  </tbody>
+</table>
+
+<p>Las rutas con parámetro dinámico reciben el contexto de Next.js como promesa, tal como lo recibe el framework en ejecución:</p>
+
+<pre><code>const params = (id: string) =&gt; ({ params: Promise.resolve({ id }) });
+
+const res = await PUT(jsonRequest(`${BASE}/api/inventario/1`, "PUT", { stock_actual: 65 }), params("1"));</code></pre>
+
+<h2 id="catálogo">6. Catálogo de pruebas por módulo</h2>
+
+<h3>6.1 Resumen</h3>
+
+<table>
+  <caption>Tabla 5. Inventario completo de pruebas: 14 casos de ficha más 3 de control de acceso.</caption>
+  <thead>
+    <tr><th>Archivo</th><th>Código</th><th>Endpoint</th><th>Verificación principal</th><th>Estado</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="5"><code>usuarios.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Usuarios-01</span></td>
+      <td><code>POST /api/usuarios</code></td>
+      <td>Alta completa: hash bcrypt(10) verificable, rol persistido y hash excluido de la respuesta.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Usuarios-01</span></td>
+      <td><code>POST /api/usuarios</code></td>
+      <td>Usuario duplicado: 409 y ninguna escritura.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><code>AC-Usuarios-01</code></td>
+      <td><code>GET /api/usuarios</code></td>
+      <td>Sin sesión: 401 sin consultar la base de datos.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><code>AC-Usuarios-02</code></td>
+      <td><code>GET /api/usuarios</code></td>
+      <td>Rol VENDEDOR: 403 sin exponer el catálogo de usuarios.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><code>AC-Usuarios-03</code></td>
+      <td><code>GET /api/usuarios</code></td>
+      <td>Rol administrador: 200, orden alfabético, roles incluidos y hash ausente del JSON.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>clientes.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Clientes-01</span></td>
+      <td><code>GET /api/clientes</code></td>
+      <td>Búsqueda: cuatro ramas de filtro, tres insensibles a mayúsculas, vacío produce filtro nulo.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Clientes-01</span></td>
+      <td><code>POST /api/clientes</code></td>
+      <td>Nombre compuesto solo por espacios: 400 y sin persistencia.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>proveedores.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Proveedores-01</span></td>
+      <td><code>POST /api/proveedores</code></td>
+      <td>Normalización: recorte de cadenas y conversión de vacíos a nulo.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Proveedores-01</span></td>
+      <td><code>GET /api/proveedores</code></td>
+      <td>Sin sesión: 401 y ninguna consulta a la base de datos.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>productos.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Productos-01</span></td>
+      <td><code>POST /api/productos</code></td>
+      <td>Rama de stock inicial positivo: genera movimiento ENTRADA; stock cero no lo genera.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Productos-01</span></td>
+      <td><code>POST /api/productos</code></td>
+      <td>Código duplicado: 409 sin abrir transacción ni crear producto o inventario.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>compras.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Compras-01</span></td>
+      <td><code>POST /api/compras</code></td>
+      <td>Descuento global saturado al subtotal y total nunca negativo; incrementos de stock y movimientos ENTRADA.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Compras-01</span></td>
+      <td><code>POST /api/compras</code></td>
+      <td>Lista de ítems vacía: 400 sin consultar proveedor ni abrir transacción.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>ventas.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Ventas-01</span></td>
+      <td><code>POST /api/ventas</code></td>
+      <td>Correlativo determinista con lock antes del conteo, descuento de línea acotado, salida de stock con movimiento.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Ventas-01</span></td>
+      <td><code>POST /api/ventas</code></td>
+      <td>Cantidad mayor al stock disponible: 400 sin contar correlativo ni transacción.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td rowspan="2"><code>inventario.test.ts</code></td>
+      <td><span class="etiqueta cb">CB-Inventario-01</span></td>
+      <td><code>PUT /api/inventario/[id]</code></td>
+      <td>Las tres ramas de la diferencia: ENTRADA, SALIDA con valor absoluto y ausencia de movimiento si no hay cambio.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+    <tr>
+      <td><span class="etiqueta cn">CN-Inventario-01</span></td>
+      <td><code>PUT /api/inventario/[id]</code></td>
+      <td>Cuerpo vacío: 400 sin leer ni modificar el inventario.</td>
+      <td><span class="etiqueta ok">PASA</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="tip">
+  <p><strong>Convención de identificadores.</strong> El prefijo <code>CB</code> identifica pruebas de caja blanca, <code>CN</code> identifica caja negra y <code>AC</code> identifica las pruebas de acceso y control de seguridad, que se incorporaron tras detectar los defectos descritos en la sección 10 y no forman parte de las fichas originales.</p>
+</div>
+
+<h3>6.2 Fichas detalladas</h3>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Usuarios-01 &mdash; Alta de usuario con hash y proyección segura</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/usuarios</code></dd>
+      <dt>precondición</dt><dd>Sesión de rol <code>ADMINISTRADOR</code>. El usuario <code>cramirez</code> no existe; el rol 2 existe y está activo.</dd>
+      <dt>Datos de entrada</dt><dd><code>cramirez</code>, contraseña <code>Ferreteria2026</code>, <code>id_rol: 2</code>, teléfono y correo.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 201, <code>ok: true</code>, una consulta de unicidad por <code>usuario</code>, una consulta del rol, un único <code>create</code>.</dd>
+      <dt>Rama de caja blanca</dt><dd>Camino completo de alta: se recorren la validación de obligatorios, la detección de duplicados, la validación del rol activo y el hash con factor de coste 10. La prueba comprueba que el valor persistido es un hash bcrypt (prefijo <code>$2</code> y factor de coste de dos dígitos) y que <code>bcrypt.compare</code> lo reconoce como equivalente a la contraseña original.</dd>
+      <dt>Criterio de caja negra</dt><dd>La contraseña nunca debe salir hacia el cliente: se verifica que la proyección enviada a la base de datos incluye <code>omit: { password: true }</code> y que el cuerpo de la respuesta no tiene la propiedad <code>password</code>.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Usuarios-01 &mdash; conflicto de unicidad en el nombre de usuario</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/usuarios</code></dd>
+      <dt>precondición</dt><dd>Sesión de administrador. La consulta de unicidad devuelve un usuario existente con el mismo nombre de acceso.</dd>
+      <dt>Datos de entrada</dt><dd>Cuerpo válido idéntico al del caso de caja blanca.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 409 con el mensaje exacto <code>El nombre de usuario ya existe</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>La respuesta de rechazo debe ser exacta y ningún efecto secundario debe ocurrir: no se crea el usuario y ni siquiera se consulta la tabla de roles, lo que demuestra que el control se aplica antes de escribir y antes de generar el hash.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Clientes-01 &mdash; construcción del filtro de búsqueda</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>GET /api/clientes</code></dd>
+      <dt>precondición</dt><dd>Sesión de administrador. La lista de clientes devuelve un conjunto vacío.</dd>
+      <dt>Datos de entrada</dt><dd>Primera invocación sin parámetros; segunda con <code>?q=%20123%20</code>, es decir, el término de búsqueda rodeado de espacios.</dd>
+      <dt>Resultado esperado</dt><dd>Sin parámetro, la cláusula <code>where</code> es un objeto vacío. Con parámetro, se construye un operador <code>OR</code> de cuatro alternativas y se ordena por nombre ascendente, incluyendo el conteo de ventas asociadas.</dd>
+      <dt>Rama de caja blanca</dt><dd>Se recorren la rama de parámetro ausente y la rama de parámetro presente, y dentro de esta se comprueba el recorte del término y la estructura exacta de las cuatro ramas: <code>nombre</code>, <code>apellido</code> y <code>ci_nit</code> con coincidencia insensible a mayúsculas, y <code>telefono</code> con coincidencia exacta, decisión deliberada del diseño para no perder el formato de la numeración.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Clientes-01 &mdash; Campo obligatorio ausente</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/clientes</code></dd>
+      <dt>precondición</dt><dd>Sesión de administrador.</dd>
+      <dt>Datos de entrada</dt><dd><code>nombre</code> formado exclusivamente por tres espacios; el resto de campos es válido.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 400 con el mensaje exacto <code>El nombre es obligatorio</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>Un valor no vacío a simple vista debe tratarse como ausente: la validación opera sobre el valor recortado. Se verifica además que no se intenta persistir el registro.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Proveedores-01 &mdash; normalización de cadenas de texto</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/proveedores</code></dd>
+      <dt>precondición</dt><dd>Sesión de administrador. El proveedor se crea correctamente.</dd>
+      <dt>Datos de entrada</dt><dd>Razón social con espacios al inicio y al final; <code>contacto</code> y <code>correo</code> como cadenas vacías; <code>nit</code> con espacio inicial; <code>telefono</code> en nulo.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 201. En el argumento de creación: la razón social recortada; <code>nit</code> recortado; <code>contacto</code>, <code>correo</code>, <code>direccion</code> y <code>telefono</code> en <code>null</code>.</dd>
+      <dt>Rama de caja blanca</dt><dd>Se ejercitan las dos funciones de normalización del módulo <code>lib/api.ts</code>: <code>asStr</code>, que recorta cadenas y devuelve cadena vacía para cualquier valor que no sea texto, y el operador <code>|| null</code>, que convierte el vacío en nulo antes de persistir. Esta prueba protege la integridad de datos desde la capa de entrada, antes de que los valores lleguen a la base de datos.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Proveedores-01 &mdash; ausencia de sesión</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>GET /api/proveedores</code></dd>
+      <dt>precondición</dt><dd>La sesión se resuelve como nula.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 401 con el mensaje exacto <code>No autorizado</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>El rechazo debe ocurrir antes de cualquier acceso a datos: se verifica que no se ejecuta la consulta de proveedores. Esta aserción es la que demuestra que la guardia de seguridad no es decorativa.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Productos-01 &mdash; Movimiento de inventario inicial según el stock de apertura</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/productos</code></dd>
+      <dt>precondición</dt><dd>Sesión administrativa. La categoría 2 está activa; el código <code>PRD-001</code> no está registrado.</dd>
+      <dt>Datos de entrada</dt><dd>Producto de construcción con <code>stock_actual: 50</code> y <code>stock_minimo: 10</code>. En una segunda invocación de contraste, <code>stock_actual: 0</code>.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 201 en ambos casos. El inventario se crea con stock, mínimo y ubicación. Con stock positivo se registra exactamente un movimiento de tipo <code>ENTRADA</code> por la cantidad inicial y motivo <code>Registro inicial de producto</code>; con stock cero no se registra ningún movimiento.</dd>
+      <dt>Rama de caja blanca</dt><dd>La prueba recorre las dos ramas del condicional sobre el stock de apertura y comprueba que la escritura del producto, del inventario y del movimiento ocurren dentro de una misma transacción. El contraste entre ambos casos es lo que convierte la aserción en una prueba de cobertura de decisiones y no en una simple comprobación de valor.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Productos-01 &mdash; Código de producto duplicado</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/productos</code></dd>
+      <dt>precondición</dt><dd>Sesión administrativa. El código <code>PRD-001</code> ya existe.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 409 con el mensaje exacto <code>El código de producto ya existe</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>Se verifica que no se abre transacción, que no se crea el producto y que tampoco se crea el inventario. La ausencia total de efectos secundarios descarta el escenario en que el producto se crea y luego se revierte, que dejaría efectos colaterales en la base de datos.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Compras-01 &mdash; Saturación del descuento global y efecto sobre el stock</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/compras</code></dd>
+      <dt>precondición</dt><dd>Sesión administrativa. Proveedor 3 activo. Dos productos con existencias actuales de 20 y 5 unidades.</dd>
+      <dt>Datos de entrada</dt><dd>Dos ítems: 10 unidades a 25 y 4 unidades a 50. Descuento global de <strong>1000</strong>, muy superior al subtotal real.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 201. Subtotal 450; descuento almacenado 450; total 0. Se verifican dos incrementos de inventario en el orden de los ítems y dos movimientos de tipo <code>ENTRADA</code> con motivo <code>Compra a proveedor</code>.</dd>
+      <dt>Rama de caja blanca</dt><dd>Se recorren el cálculo del importe base por línea, la saturación del descuento con <code>Math.min</code> y el piso del total con <code>Math.max(0, ...)</code>. Es un caso de valor límite en su forma más severa: un descuento absurdamente superior al importe no debe producir un total negativo que un módulo de facturación rechazaría y que un reporte financiero interpretaría como saldo a favor del cliente.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Compras-01 &mdash; Compra sin productos</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/compras</code></dd>
+      <dt>precondición</dt><dd>Sesión administrativa.</dd>
+      <dt>Datos de entrada</dt><dd><code>items: []</code> con proveedor 3 y descuento cero.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 400 con el mensaje exacto <code>Agrega al menos un producto a la compra</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>Una compra sin líneas debe rechazarse en la frontera. Se verifica que no se consulta el proveedor ni se abre transacción, esto es, que la validación precede a cualquier lectura o escritura.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Ventas-01 &mdash; Correlativo de factura y aritmética de la venta</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/ventas</code></dd>
+      <dt>precondición</dt><dd>Sesión de vendedor. Reloj fijado en 2026-03-15. Cliente 30 existente. Producto de cemento a 45 con 100 unidades de stock. Ninguna factura emitida en el ejercicio.</dd>
+      <dt>Datos de entrada</dt><dd>Dos unidades con descuento de línea de 20, método de pago <code>TARJETA</code>.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 201. El conteo de facturas se consulta filtrando por el prefijo <code>FV-2026-</code> y el número resultante es <code>FV-2026-000001</code>. La línea queda con base 90, descuento 20 y subtotal 70; los totales son subtotal 70, descuento 0 y total 70. El inventario se descuenta en 2 unidades y se registra un movimiento <code>SALIDA</code> cuyo motivo cita el número de factura.</dd>
+      <dt>Rama de caja blanca</dt><dd>La parte más relevante de esta prueba es la verificación del <em>orden</em> de las operaciones mediante el contador <code>invocationCallOrder</code> de los dobles: el lock consultivo debe tomarse antes del conteo y el conteo antes de la inserción. Además se comprueba la saturación del descuento de línea con <code>Math.min(descuento, base)</code>, de modo que un descuento mayor que el importe de la línea no produciría un subtotal negativo.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Ventas-01 &mdash; Stock insuficiente</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>POST /api/ventas</code></dd>
+      <dt>precondición</dt><dd>Sesión de vendedor. Producto de cemento a 45 con solo 3 unidades disponibles.</dd>
+      <dt>Datos de entrada</dt><dd>Una sola línea de 10 unidades.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 400 con el mensaje exacto <code>Stock insuficiente de "Cemento Portland" (disponible: 3)</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>Además del estado y el mensaje, se exige que no se cuente el correlativo, que no se abra transacción y que no se actualice el inventario. El caso de valor límite correspondiente, con exactamente 3 unidades disponibles y 3 solicitadas, es la extensión natural de esta prueba y está cubierto por la misma rama de código.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cb">CAJA BLANCA</span> CB-Inventario-01 &mdash; Derivación del tipo de movimiento a partir de la diferencia</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>PUT /api/inventario/[id]</code></dd>
+      <dt>precondición</dt><dd>Sesión de vendedor. El producto 1 tiene 50 unidades y mínimo 10.</dd>
+      <dt>Datos de entrada</dt><dd>Tres invocaciones sucesivas con <code>stock_actual</code> igual a 65, a 20 y a 50.</dd>
+      <dt>Resultado esperado</dt><dd>Las tres devuelven <code>ok: true</code>. La primera registra <code>ENTRADA</code> por 15 unidades; la segunda registra <code>SALIDA</code> por 30 unidades, es decir, el valor absoluto de la diferencia; la tercera actualiza el inventario pero no genera movimiento. El motivo es <code>Ajuste manual de stock</code> en los dos casos con cambio.</dd>
+      <dt>Rama de caja blanca</dt><dd>Las tres ramas del condicional sobre la diferencia de existencias se recorren en una sola prueba, lo que produce cobertura de decisiones completa para este manejador. La tercera rama tiene una consecuencia de negocio relevante: un guardado sin cambios no debe ensuciar la bitácora de movimientos con entradas ficticias de cantidad cero.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="ficha">
+  <header><span class="etiqueta cn">CAJA NEGRA</span> CN-Inventario-01 &mdash; petición de actualización vacía</header>
+  <div>
+    <dl>
+      <dt>Endpoint</dt><dd><code>PUT /api/inventario/[id]</code></dd>
+      <dt>precondición</dt><dd>Sesión de vendedor.</dd>
+      <dt>Datos de entrada</dt><dd>Cuerpo <code>{}</code>.</dd>
+      <dt>Resultado esperado</dt><dd>Estado 400 con el mensaje exacto <code>No hay datos para actualizar</code>.</dd>
+      <dt>Criterio de caja negra</dt><dd>Se verifica que no se lee el inventario actual ni se ejecuta ninguna actualización. La ausencia de la lectura es la aserción clave: confirma que la petición se rechaza por falta de datos y no por una coincidencia de valores que podría enmascarar un fallo de validación.</dd>
+    </dl>
+  </div>
+</div>
+
+<h3>6.3 Pruebas adicionales de control de acceso</h3>
+
+<p>Las tres pruebas siguientes se incorporaron durante el análisis de seguridad y verifican el módulo de autorización del proyecto, no la lógica de negocio de los módulos. Se concentran todas en <code>GET /api/usuarios</code>, que permite enumerar cuentas y roles de la organización.</p>
+
+<table>
+  <caption>Tabla 6. Pruebas de control de acceso sobre el catálogo de usuarios.</caption>
+  <thead><tr><th>Código</th><th>Escenario</th><th>Aserciones</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>AC-Usuarios-01</code></td>
+      <td>Petición sin cookie de sesión.</td>
+      <td>Estado 401, mensaje <code>No autorizado</code> y ninguna llamada a <code>usuarios.findMany</code>.</td>
+    </tr>
+    <tr>
+      <td><code>AC-Usuarios-02</code></td>
+      <td>Sesión de rol <code>VENDEDOR</code>.</td>
+      <td>Estado 403, mensaje <code>Permiso denegado</code> y ninguna llamada a <code>usuarios.findMany</code>.</td>
+    </tr>
+    <tr>
+      <td><code>AC-Usuarios-03</code></td>
+      <td>Sesión de rol <code>ADMINISTRADOR</code>.</td>
+      <td>Estado 200; la consulta se realiza con <code>omit: { password: true }</code>, <code>include: { roles: true }</code> y orden ascendente por nombre; el JSON serializado de la respuesta no contiene la cadena <code>password</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>La aserción más relevante de la tercera prueba es la comprobación sobre el JSON completo, no solo sobre los argumentos de la consulta. Verificar que la base de datos recibe la proyección correcta no basta: hay que comprobar que la respuesta que llega al navegador tampoco expone el campo sensible, porque una inclusión anidada o un serializador distinto podría reintroducirlo.</p>
+
+<h2 id="receta">7. Receta para escribir una prueba nueva</h2>
+
+<p>El procedimiento siguiente está calibrado para la estructura real del proyecto y garantiza que la prueba será descubierta por Vitest, aislará todas las dependencias y evaluará su propia utilidad.</p>
+
+<h4>Paso 1. Localizar la unidad a probar</h4>
+<p>Identificar el manejador y su archivo. Las rutas con parámetro dinámico viven en carpetas <code>[id]</code>. Anotar el método HTTP, los datos que exige, las validaciones que realiza y las dependencias que consulta.</p>
+
+<h4>Paso 2. Crear el archivo de pruebas</h4>
+<p>Crear <code>tests/&lt;modulo&gt;.test.ts</code>. El nombre debe terminar en <code>.test.ts</code> y el módulo en minúsculas, porque el patrón de descubrimiento es <code>tests/**/*.test.ts</code>.</p>
+
+<h4>Paso 3. Declarar los dobles antes de los mocks</h4>
+<p>Construir el contenedor de dobles con <code>vi.hoisted</code>, incluyendo un método simulado por cada operación de Prisma que se vaya a observar y, si aplica, <code>$transaction</code> y <code>$executeRaw</code>.</p>
+
+<h4>Paso 4. Sustituir la infraestructura</h4>
+<p>Registrar <code>vi.mock("@/lib/prisma")</code> y <code>vi.mock("@/lib/auth")</code> con factorías que devuelvan los dobles. Si el manejador importa otros módulos de <code>lib</code> con efectos secundarios, también deben sustituirse.</p>
+
+<h4>Paso 5. Importar el manejador</h4>
+<p>Importar el manejador <em>después</em> de las llamadas a <code>vi.mock</code>. Este orden es obligatorio: Vitest eleva los mocks y un import anterior recibiría la implementación real.</p>
+
+<h4>Paso 6. Preparar la sesión y los datos</h4>
+<p>Resolver la sesión con el perfil adecuado y configurar el mínimo de respuestas de base de datos necesario para recorrer el camino previsto. Empezar por el camino de fallo, que suele requerir menos datos, y luego completar el camino de éxito.</p>
+
+<h4>Paso 7. Invocar y afirmar</h4>
+<p>Construir la petición con las utilidades del arnés, invocar el manejador y afirmar en tres planos: estado HTTP, cuerpo de respuesta y argumentos enviados a la capa de datos. Añadir siempre las aserciones negativas sobre las llamadas que no deben ocurrir.</p>
+
+<h4>Paso 8. Ejecutar de forma aislada y luego completa</h4>
+<p>Ejecutar primero el archivo afectado con <code>npx vitest run tests/&lt;modulo&gt;.test.ts</code> para obtener un ciclo de retroalimentación rápido y, cuando pase, la suite completa con <code>npm test</code> para descartar regresiones en otros módulos.</p>
+
+<h4>Paso 9. Nombrar y documentar el caso</h4>
+<p>Nombrar el <code>it</code> con el comportamiento esperado, no con la función invocada: <code>POST /api/ventas con cantidad mayor al stock disponible responde 400 y no registra la venta</code> es una especificación legible; <code>testVentasPost</code> no lo es. Identificar el <code>describe</code> con el tipo de prueba y su código.</p>
+
+<h4>Paso 10. Comprobar que la prueba falla cuando debe</h4>
+<div class="aviso">
+  <p><strong>Prueba de la prueba.</strong> Una prueba que siempre pasa no aporta valor. Antes de darla por terminada, romper deliberadamente la lógica de negocio (por ejemplo, cambiar <code>Math.max(0, ...)</code> por una resta simple) y confirmar que la suite se pone en rojo. Si sigue en verde, la prueba no está verificando lo que dice verificar y debe reforzarse.</p>
+</div>
+
+<h3>7.1 Plantilla de referencia</h3>
+
+<pre><code>import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { jsonRequest, leerJson } from "./harness";
+
+const mocks = vi.hoisted(() =&gt; {
+  const model = () =&gt; ({
+    findMany: vi.fn(),
+    findUnique: vi.fn(),
+    findFirst: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    count: vi.fn(),
+  });
+  const prisma = {
+    usuarios: model(),
+    clientes: model(),
+    productos: model(),
+    inventario: model(),
+    movimientos_inventario: model(),
+    ventas: model(),
+    $transaction: vi.fn(),
+  };
+  return { prisma, getSession: vi.fn() };
+});
+
+vi.mock("@/lib/prisma", () =&gt; ({ prisma: mocks.prisma }));
+vi.mock("@/lib/auth", () =&gt; ({ getSession: mocks.getSession }));
+
+import { POST } from "@/app/api/mi-modulo/route";
+
+const BASE = "http://localhost:3000";
+const SESION = { sub: "1", usuario: "admin", nombre: "Ana", apellido: "Torres", rol: "ADMINISTRADOR", id_rol: 1 };
+
+describe("Modulo MiModulo", () =&gt; {
+  beforeEach(() =&gt; {
+    vi.clearAllMocks();
+    mocks.prisma.$transaction.mockImplementation(
+      async (cb: (tx: unknown) =&gt; unknown) =&gt; cb(mocks.prisma)
+    );
+  });
+
+  describe("PRUEBA DE CAJA NEGRA — CN-MiModulo-01", () =&gt; {
+    it("responde 400 cuando falta un dato obligatorio y no persiste", async () =&gt; {
+      mocks.getSession.mockResolvedValue(SESION);
+
+      const res = await POST(jsonRequest(`${BASE}/api/mi-modulo`, "POST", {}));
+      const body = await leerJson(res);
+
+      expect(res.status).toBe(400);
+      expect(body.error).toBe("El nombre es obligatorio");
+      expect(mocks.prisma.miModelo.create).not.toHaveBeenCalled();
+    });
+  });
+});</code></pre>
+
+<h3>7.2 Errores frecuentes y su corrección</h3>
+
+<table>
+  <caption>Tabla 7. Fallos habituales al escribir pruebas con dobles de módulo.</caption>
+  <thead><tr><th>Síntoma</th><th>Causa</th><th>Corrección</th></tr></thead>
+  <tbody>
+    <tr><td>La prueba usa la base de datos real o falla al conectar.</td><td>El doble de Prisma no se registró o se registró con una fábrica incorrecta.</td><td>Verificar que <code>vi.mock("@/lib/prisma")</code> devuelve un objeto con la propiedad <code>prisma</code>.</td></tr>
+    <tr><td>El manejador recibe la implementación real de sesión.</td><td>El módulo de sesión no es <code>@/lib/auth</code> o se mockeó con otro nombre.</td><td>Comprobar la ruta real del import en el manejador y alinearla con el mock.</td></tr>
+    <tr><td>Error <code>server-only</code> al importar el arnés.</td><td>Falta el alias de configuración o se eliminó el archivo de stub.</td><td>Restaurar el alias en <code>vitest.config.ts</code> y el archivo <code>tests/stubs/server-only.ts</code>.</td></tr>
+    <tr><td><code>Cannot read properties of undefined</code> en las aserciones.</td><td>No se configuró el valor de retorno del doble o la rama no llegó a esa llamada.</td><td>Establecer <code>mockResolvedValue</code> para todas las dependencias de la rama probada.</td></tr>
+    <tr><td>La prueba pasa en el caso de éxito y falla en el negativo, o al revés.</td><td>Los dobles no se limpian entre pruebas.</td><td>Ejecutar <code>vi.clearAllMocks()</code> en <code>beforeEach</code>.</td></tr>
+    <tr><td>La prueba es intermitente y depende del año.</td><td>El código usa la fecha real del sistema.</td><td>Fijar el reloj con <code>vi.useFakeTimers()</code> y <code>vi.setSystemTime()</code>, y restaurarlo en <code>afterEach</code>.</td></tr>
+    <tr><td>Las aserciones sobre llamadas dentro de una transacción no observan nada.</td><td>El doble de <code>$transaction</code> no ejecuta el callback.</td><td>Configurar <code>mockImplementation</code> para invocar el callback con el propio doble de Prisma.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="ejecución">8. Ejecución e interpretación de resultados</h2>
+
+<h3>8.1 Comandos disponibles</h3>
+
+<table>
+  <caption>Tabla 8. Scripts y comandos de la suite.</caption>
+  <thead><tr><th>Comando</th><th>Qué hace</th><th>Cuándo usarlo</th></tr></thead>
+  <tbody>
+    <tr><td><code>npm test</code></td><td>Ejecuta la suite una vez y termina (<code>vitest run</code>).</td><td>Ejecución completa en integración continua o antes de entregar.</td></tr>
+    <tr><td><code>npm run test:watch</code></td><td>Ejecuta en modo observador y vuelve a lanzar solo los archivos modificados.</td><td>Fase de desarrollo de una prueba nueva.</td></tr>
+    <tr><td><code>npm run test:coverage</code></td><td>Ejecuta la suite y genera el informe de cobertura.</td><td>Medición de cobertura de decisiones tras añadir casos.</td></tr>
+    <tr><td><code>npx vitest run tests/ventas.test.ts</code></td><td>Ejecuta un único archivo.</td><td>Ciclo de retroalimentación rápido al depurar un módulo.</td></tr>
+    <tr><td><code>npx vitest run -t "stock insuficiente"</code></td><td>Ejecuta solo las pruebas cuyo nombre coincide con el texto indicado.</td><td>Reproducir un caso concreto o verificar una hipótesis de fallo.</td></tr>
+    <tr><td><code>npx tsc --noEmit</code></td><td>Verifica los tipos del proyecto completo, incluidas las pruebas.</td><td>Comprobar que las aserciones sobre argumentos de los dobles están bien tipadas.</td></tr>
+    <tr><td><code>npm run lint</code></td><td>Análisis estático del código.</td><td>Detectar problemas de estilo y de uso de API en las pruebas.</td></tr>
+    <tr><td><code>node scripts/verificar-correlativo.mjs</code></td><td>Verifica contra PostgreSQL real que cinco ventas simultáneas no repiten correlativo.</td><td>Comprobar la garantía de concurrencia, que no puede observarse con dobles.</td></tr>
+    <tr><td><code>node scripts/limpiar-qa.mjs</code></td><td>Elimina los residuos de las verificaciones (prefijo <code>QA-</code>).</td><td>Después de las pruebas de concurrencia, para no contaminar los datos.</td></tr>
+  </tbody>
+</table>
+
+<h3>8.2 Cómo leer la salida</h3>
+
+<p>Una ejecución correcta termina con el resumen de archivos y pruebas:</p>
+
+<pre><code> Test Files  7 passed (7)
+      Tests  17 passed (17)
+   Duration  2.45s</code></pre>
+
+<p>Cualquier símbolo distinto de una marca de verificación indica fallo. La interpretación de los casos más habituales:</p>
+
+<ul>
+  <li><strong>Aserción fallida con valor recibido inesperado.</strong> El comportamiento difiere de la especificación o de la expectativa de caja blanca. Es el síntoma normal cuando se ha modificado la lógica de negocio sin actualizar el caso: la prueba está haciendo su trabajo.</li>
+  <li><strong>Aserción negativa fallida (<code>not.toHaveBeenCalled</code>).</strong> Se produjo un efecto secundario que no debía ocurrir, por ejemplo una escritura que se esperaba revertir. Es un defecto real de la aplicación, no de la prueba.</li>
+  <li><strong>Error de Prisma al deserializar el resultado de una sentencia cruda.</strong> Suele indicar que se empleó <code>$queryRaw</code> para una sentencia que no devuelve filas. El caso de <code>pg_advisory_xact_lock</code>, que devuelve <code>void</code>, debe ejecutarse con <code>$executeRaw</code>.</li>
+  <li><strong>Prueba no ejecutada (omitida o no recopilada).</strong> El archivo no cumple el patrón <code>tests/**/*.test.ts</code> o no contiene bloques <code>it</code>.</li>
+</ul>
+
+<h2 id="resultados">9. Resultados obtenidos y cobertura</h2>
+
+<h3>9.1 Resultado global</h3>
+
+<div class="rejilla">
+  <div class="tarjeta"><div class="cifra">7 / 7</div><div class="rotulo">Archivos de prueba</div></div>
+  <div class="tarjeta"><div class="cifra">17 / 17</div><div class="rotulo">Pruebas aprobadas</div></div>
+  <div class="tarjeta"><div class="cifra">0</div><div class="rotulo">Pruebas fallidas</div></div>
+  <div class="tarjeta"><div class="cifra">0</div><div class="rotulo">Errores de tipos (tsc)</div></div>
+  <div class="tarjeta"><div class="cifra">0</div><div class="rotulo">Hallazgos de ESLint</div></div>
+</div>
+
+<h3>9.2 Cobertura por módulo</h3>
+
+<table>
+  <caption>Tabla 9. Cobertura obtenida en la última ejecución, en porcentaje.</caption>
+  <thead>
+    <tr><th>Unidad</th><th>Sentencias</th><th>Decisiones</th><th>Funciones</th><th>Líneas</th><th>Diagnóstico</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>lib/api.ts</code></td><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td><td>Cobertura total del arnés de validación y autorización.</td></tr>
+    <tr><td><code>app/api/inventario/[id]/route.ts</code></td><td>100.00</td><td>60.00</td><td>100.00</td><td>100.00</td><td>Todas las sentencias ejecutadas; faltan las ramas de identificador inválido, recurso inexistente y de revelado condicional de campos.</td></tr>
+    <tr><td><code>app/api/clientes/route.ts</code></td><td>88.63</td><td>44.44</td><td>100.00</td><td>88.63</td><td>Búsqueda cubierta por completo; falta el camino de alta satisfactoria, que responde 201 tras persistir.</td></tr>
+    <tr><td><code>app/api/usuarios/route.ts</code></td><td>87.71</td><td>54.54</td><td>100.00</td><td>87.71</td><td>Alta cobertura; faltan las ramas de datos incompletos y de rol inactivo.</td></tr>
+    <tr><td><code>app/api/compras/route.ts</code></td><td>65.73</td><td>72.41</td><td>50.00</td><td>65.73</td><td>Cálculos bien cubiertos; faltan el rechazo por producto inexistente y la rama que crea el inventario cuando el producto aún no lo tiene.</td></tr>
+    <tr><td><code>app/api/productos/route.ts</code></td><td>65.34</td><td>50.00</td><td>50.00</td><td>65.34</td><td>Cubierta la rama del movimiento inicial; sin cubrir el listado con filtro ni los rechazos por campos obligatorios o categoría inválida.</td></tr>
+    <tr><td><code>app/api/proveedores/route.ts</code></td><td>62.79</td><td>25.00</td><td>100.00</td><td>62.79</td><td>Alta cubierta; el listado con filtro y el rechazo por razón social vacía quedan sin ejecutar.</td></tr>
+    <tr><td><code>app/api/ventas/route.ts</code></td><td>59.39</td><td>57.14</td><td>50.00</td><td>59.39</td><td>Camino de venta cubierto; faltan el listado con filtros, el alta de cliente al vuelo y los rechazos por producto inexistente, inactivo o sin inventario.</td></tr>
+    <tr><td><code>lib/roles.ts</code></td><td>80.00</td><td>100.00</td><td>0.00</td><td>80.00</td><td>Constantes y estructuras cubiertas; funciones de menú sin invocar.</td></tr>
+    <tr><td><strong>Total del alcance medido</strong></td><td><strong>31.81</strong></td><td><strong>56.83</strong></td><td><strong>45.71</strong></td><td><strong>31.81</strong></td><td>Ver lectura de la sección 9.3.</td></tr>
+  </tbody>
+</table>
+
+<h3>9.3 Cómo debe interpretarse la cobertura global</h3>
+
+<div class="aviso">
+  <p>El 31.81 % global <strong>no</strong> describe la calidad de la suite, sino el alcance de la medición. El informe incluye <code>app/api/**/*.ts</code> y <code>lib/**/*.ts</code> completos, y la mayoría de esas unidades nunca se invocan: los cinco manejadores de actualización y borrado por identificador, las rutas de autenticación (inicio y cierre de sesión), categorías, reportes, y las utilidades de sesión, formato, JWT y agregación de reportes. Si se restringe la medición a las unidades que la suite ejerce efectivamente, la cobertura de decisiones se sitúa por encima del 50 %, y los módulos con pruebas dedicadas alcanzan entre el 25 % y el 100 %.</p>
+  <p>La lectura honesta es que la suite es <em>profunda y estrecha</em>: cubre con detalle los siete módulos del núcleo de negocio, en especial sus reglas de cálculo y sus controles de acceso, y deja sin cubrir la capa de consulta y edición individual. La sección 11 propone el orden en que conviene cerrar esa brecha.</p>
+</div>
+
+<h3>9.4 Verificación de concurrencia contra base de datos real</h3>
+
+<p>La garantía de que dos ventas simultáneas no reciben el mismo correlativo no puede comprobarse con dobles, porque el defecto depende del comportamiento real de PostgreSQL. Por ello existe <code>scripts/verificar-correlativo.mjs</code>, que siembra datos de prueba, lanza cinco ventas en paralelo con <code>Promise.all</code> y comprueba tanto los números emitidos como los persistidos:</p>
+
+<pre><code>const numeros = await Promise.all(
+  seedData.productos.map((p) =&gt; registrarVenta({ ... }))
+);
+
+const unicos = new Set(numeros);
+console.log("Correlativos distintos:", unicos.size, "de", numeros.length);</code></pre>
+
+<p>Resultado de la última ejecución: <strong>5 ventas en paralelo, 5 correlativos distintos, 0 duplicados en la base de datos</strong>. El script elimina al finalizar los registros creados; si una ejecución se interrumpe, <code>scripts/limpiar-qa.mjs</code> purga los residuos identificables por el prefijo <code>QA-</code>.</p>
+
+<h2 id="defectos">10. Defectos detectados y corregidos</h2>
+
+<p>El ejercicio de las pruebas no se limitó a confirmar el comportamiento esperado: la construcción de los casos de caja blanca sobre el correlativo de ventas y sobre el control de acceso de usuarios reveló cuatro defectos reales, tres de ellos con implicación de seguridad o de integridad de datos.</p>
+
+<table>
+  <caption>Tabla 10. Defectos encontrados durante la elaboración de la suite y su corrección.</caption>
+  <thead><tr><th>N.</th><th>Defecto</th><th>Origen</th><th>Corrección aplicada</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>D-01</td>
+      <td>El correlativo de factura se calculaba fuera de la transacción. Dos ventas concurrentes podían leer el mismo conteo y emitir el mismo número de factura.</td>
+      <td>La prueba de caja blanca exigió que el conteo ocurriera dentro de la transacción y después del lock.</td>
+      <td>Conteo, relleno con ceros y creación se ejecutan dentro de <code>prisma.$transaction</code>, precedidos por un lock consultivo de ámbito transaccional. Se añadió además un índice único como red de seguridad.</td>
+    </tr>
+    <tr>
+      <td>D-02</td>
+      <td>La sentencia que toma el lock se ejecutaba con <code>$queryRaw</code>, que no puede deserializar el retorno vacío de la función de bloqueo; la petición fallaba en tiempo de ejecución.</td>
+      <td>La prueba de concurrencia contra la base de datos real.</td>
+      <td>Sustitución por <code>$executeRaw</code>, que descarta el resultado y solo informa del éxito de la sentencia.</td>
+    </tr>
+    <tr>
+      <td>D-03</td>
+      <td><code>GET /api/usuarios</code> solo verificaba que existiera una sesión. Cualquier usuario autenticado, incluido un vendedor, podía enumerar todas las cuentas y roles de la organización.</td>
+      <td>Las pruebas de control de acceso <code>AC-Usuarios-01</code> y <code>AC-Usuarios-02</code>.</td>
+      <td>La ruta ahora exige rol administrativo mediante la guardia <code>requireAdmin</code>, que responde 401 sin sesión y 403 con rol insuficiente.</td>
+    </tr>
+    <tr>
+      <td>D-04</td>
+      <td>Las respuestas de usuarios incluían el hash de la contraseña, tanto en el listado como en el alta, la actualización y la modificación parcial.</td>
+      <td>La aserción sobre el JSON de la prueba <code>AC-Usuarios-03</code>.</td>
+      <td>Las consultas incorporan la proyección <code>omit: { password: true }</code>, de modo que el hash se persiste pero nunca sale hacia el cliente.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>10.1 La solución adoptada para el correlativo</h3>
+
+<p>El fragmento siguiente muestra la secuencia final dentro de la transacción de venta:</p>
+
+<pre><code>const venta = await prisma.$transaction(async (tx) =&gt; {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`ventas_factura:${year}`}))`;
+
+  const countFacturas = await tx.ventas.count({
+    where: { numero_factura: { startsWith: prefix } },
+  });
+  const numeroFactura = `${prefix}${String(countFacturas + 1).padStart(6, "0")}`;
+
+  const v = await tx.ventas.create({ /* ... */ });
+  /* ... */
+  return v;
+});</code></pre>
+
+<p>El lock se deriva del nombre lógico <code>ventas_factura:&lt;anio&gt;</code>, de modo que las ventas de ejercicios distintos no se bloquean entre sí, y se libera automáticamente al confirmar o revertir la transacción. La clave se construye con <code>hashtext</code> porque PostgreSQL no admite parámetros en la función de bloqueo. Sobre esta medida se añadió una restricción de unicidad en el esquema como segunda línea de defensa:</p>
+
+<pre><code>model ventas {
+  numero_factura String? @db.VarChar(50)
+  // ...
+  @@unique([numero_factura], map: "uq_ventas_numero_factura")
+}</code></pre>
+
+<div class="nota">
+  <p>La restricción de unicidad es importante porque distingue dos niveles de garantía. El lock evita la <em>condición de carrera</em> en el caso normal, pero depende de que todas las vías de escritura respeten el mismo lock. La restricción de unicidad en la base de datos garantiza la <em>integridad</em> aunque exista una segunda vía de escritura, una migración, un script o una intervención manual. Las dos medidas son complementarias: la primera es preventiva y la segunda es reactiva.</p>
+</div>
+
+<h2 id="limitaciones">11. Limitaciones y trabajo futuro</h2>
+
+<h3>11.1 Limitaciones de la suite actual</h3>
+
+<ul>
+  <li><strong>Aislamiento completo de la base de datos.</strong> Las pruebas no ejecutan una sola sentencia SQL real. La corrección de tipos, los valores por defecto, las restricciones y el comportamiento de PostgreSQL quedan fuera de su alcance y solo se verifican en la prueba de concurrencia.</li>
+  <li><strong>La atomicidad real no está probada.</strong> El doble de la transacción ejecuta el callback en línea. Si la base de datos revirtiera una escritura parcial, la suite no lo detectaría; de ahí la importancia de la prueba de concurrencia contra la base de datos real.</li>
+  <li><strong>Sin pruebas de interfaz de usuario.</strong> No hay verificación de formularios, validación en el cliente ni flujos de navegación.</li>
+  <li><strong>Rutas sin cubrir.</strong> Permanecen sin probar los cinco manejadores <code>[id]</code> (actualización y borrado), las rutas de inicio y cierre de sesión, categorías y el módulo de reportes, que es el archivo más extenso del proyecto.</li>
+  <li><strong>Dependencia del entorno local para la prueba de concurrencia.</strong> El script de verificación requiere una base de datos PostgreSQL alcanzable y escribe datos temporales, que deben limpiarse.</li>
+  <li><strong>Aplicación del esquema sin migraciones.</strong> La restricción de unicidad se aplicó directamente sobre el esquema local. En un entorno compartido o versionado conviene generar una migración formal para que el cambio sea reproducible.</li>
+  <li><strong>Acoplamiento a los mensajes de error.</strong> Varias pruebas comparan el texto exacto de la respuesta. Es una decisión deliberada para detectar cambios no deseados, pero exige actualizar las pruebas si la interfaz de usuario cambia el texto; conviene centralizar los mensajes en el módulo compartido de API.</li>
+</ul>
+
+<h3>11.2 Trabajo futuro propuesto, por prioridad</h3>
+
+<table>
+  <caption>Tabla 11. Plan de ampliación de la suite.</caption>
+  <thead><tr><th>Prioridad</th><th>Acción</th><th>Beneficio esperado</th></tr></thead>
+  <tbody>
+    <tr><td>Alta</td><td>Añadir pruebas de los cinco manejadores <code>[id]</code> con un patrón reutilizable de extracción de parámetros.</td><td>Elevaría de forma directa la cobertura de la capa de edición, hoy nula.</td></tr>
+    <tr><td>Alta</td><td>Añadir pruebas del módulo de reportes, incluyendo cálculo de totales y agrupamientos por período.</td><td>Cubre la unidad con mayor densidad de lógica de agregación.</td></tr>
+    <tr><td>Alta</td><td>Probar las rutas de inicio y cierre de sesión, incluida la verificación del hash y la emisión del token.</td><td>Eleva la cobertura de <code>lib/auth.ts</code>, <code>lib/jwt.ts</code> y <code>bcryptjs</code>.</td></tr>
+    <tr><td>Media</td><td>Completar las ramas de validación por ítem en ventas y compras, y las ramas de campos incompletos en usuarios.</td><td>Subiría la cobertura de decisiones por encima del 80 % en los módulos del núcleo.</td></tr>
+    <tr><td>Media</td><td>Extraer el patrón de dobles y las utilidades a un arnés compartido, reduciendo la duplicación entre archivos.</td><td>Menor coste de mantenimiento y menos riesgo de divergencia entre pruebas.</td></tr>
+    <tr><td>Media</td><td>Integrar la ejecución de la suite y del análisis de tipos en el sistema de integración continua del proyecto.</td><td>Impide que una regresión llegue a integración.</td></tr>
+    <tr><td>Baja</td><td>Añadir pruebas de extremo a extremo sobre los flujos críticos con un navegador automatizado.</td><td>Válida la integración entre la interfaz, la API y la base de datos.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="anexos">12. Anexos</h2>
+
+<h3>12.1 Estructura de archivos de la suite</h3>
+
+<pre><code>tests/
+  stubs/
+    server-only.ts      Stub del marcador que solo Next puede resolver
+    empty.ts            Stub vacío auxiliar
+  harness.ts            Peticiones, lectura de respuestas y sesiones simuladas
+  usuarios.test.ts      5 pruebas: 1 caja blanca, 1 caja negra, 3 de acceso
+  clientes.test.ts      2 pruebas
+  proveedores.test.ts   2 pruebas
+  productos.test.ts     2 pruebas
+  compras.test.ts       2 pruebas
+  ventas.test.ts        2 pruebas
+  inventario.test.ts    2 pruebas
+
+scripts/
+  verificar-correlativo.mjs   5 ventas en paralelo contra PostgreSQL real
+  limpiar-qa.mjs              Eliminación de residuos con prefijo QA-
+
+docs/pruebas/
+  GUIA-PRUEBAS.html          Este documento
+  generador/                 Utilidades de generación de material gráfico
+  imagenes/                  Fichas gráficas por módulo</code></pre>
+
+<h3>12.2 Referencia rápida de aserciones utilizadas</h3>
+
+<table>
+  <thead><tr><th>Aserción</th><th>Para qué sirve</th></tr></thead>
+  <tbody>
+    <tr><td><code>expect(res.status).toBe(400)</code></td><td>Código de estado HTTP, criterio principal de caja negra.</td></tr>
+    <tr><td><code>expect(body.error).toBe("...")</code></td><td>Exactitud del mensaje publicado al cliente.</td></tr>
+    <tr><td><code>expect(mock).toHaveBeenCalledWith({ ... })</code></td><td>Argumentos exactos enviados a la capa de datos: criterio de caja blanca.</td></tr>
+    <tr><td><code>expect(mock).not.toHaveBeenCalled()</code></td><td>Ausencia de efectos secundarios: válida que el rechazo fue temprano.</td></tr>
+    <tr><td><code>expect(mock).toHaveBeenCalledTimes(1)</code></td><td>Número exacto de ejecuciones, por ejemplo una sola escritura.</td></tr>
+    <tr><td><code>expect(mock).toHaveBeenNthCalledWith(n, args)</code></td><td>Argumentos de una ejecución concreta, útil para verificar el orden de los ítems.</td></tr>
+    <tr><td><code>expect(a).toBeLessThan(b)</code> sobre <code>invocationCallOrder</code></td><td>Orden real de las llamadas, base de la verificación del lock y del conteo.</td></tr>
+    <tr><td><code>expect(a).toEqual(b)</code></td><td>Igualdad profunda de estructuras, adecuada para objetos anidados como <code>detalle_venta.create</code>.</td></tr>
+    <tr><td><code>expect(arg.data.password).not.toBe(claro)</code></td><td>Verificación de que el dato sensible se transformó antes de persistirse.</td></tr>
+    <tr><td><code>expect(await bcrypt.compare(claro, hash)).toBe(true)</code></td><td>Comprobación funcional del hash, no solo de su formato.</td></tr>
+    <tr><td><code>expect(JSON.stringify(body)).not.toContain("password")</code></td><td>Verificación sobre la respuesta completa y no solo sobre los argumentos de la consulta.</td></tr>
+  </tbody>
+</table>
+
+<h3>12.3 Glosario</h3>
+
+<table>
+  <thead><tr><th>Término</th><th>Significado en este proyecto</th></tr></thead>
+  <tbody>
+    <tr><td>Doble de prueba</td><td>Implementación sustituta de una dependencia externa que registra cómo fue llamada y devuelve respuestas programadas.</td></tr>
+    <tr><td>Arnés de pruebas</td><td>Conjunto de utilidades compartidas que construyen peticiones, simulan sesiones y configuran dobles.</td></tr>
+    <tr><td>Camino básico</td><td>Secuencia de instrucciones que recorre el grafo de flujo sin repetir ninguna instrucción.</td></tr>
+    <tr><td>Cobertura de decisiones</td><td>Porcentaje de condiciones cuya alternativa verdadera y falsa fueron evaluadas al menos una vez.</td></tr>
+    <tr><td>Clase de equivalencia</td><td>Conjunto de entradas que se espera produzcan el mismo comportamiento del sistema.</td></tr>
+    <tr><td>Valor límite</td><td>Entrada situada justo en el límite entre dos clases, donde el riesgo de error es mayor.</td></tr>
+    <tr><td>Lock consultivo de ámbito transaccional</td><td>Bloqueo de PostgreSQL que serializa a los participantes que lo solicitan y se libera automáticamente al confirmar o revertir.</td></tr>
+    <tr><td>Correlativo</td><td>Número consecutivo de un documento, con formato <code>FV-&lt;anio&gt;-&lt;secuencia de 6 dígitos&gt;</code> en este sistema.</td></tr>
+    <tr><td>Reloj determinista</td><td>Reloj falso fijado por la prueba para que los resultados no dependan de la fecha real.</td></tr>
+  </tbody>
+</table>
+
+<footer class="pie">
+  <p><strong>Guía de pruebas de software</strong> &middot; ERP Ferreteria Luminex &middot; documento generado a partir del estado real del repositorio: 7 archivos de prueba, 17 casos, 17 aprobados, verificación de tipos y análisis estático sin hallazgos.</p>
+  <p>Última verificación: suite ejecutada con éxito, cobertura global de 31.81 % de sentencias y 56.83 % de decisiones sobre el alcance medido, y verificación de concurrencia con 5 correlativos distintos de 5 ventas simultáneas.</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

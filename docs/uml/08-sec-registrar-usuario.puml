@@ -1,0 +1,132 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE SECUENCIA - REGISTRAR USUARIO
+' Cubre RF-013, RF-014, RF-015 / RNF-001
+' Implementado en: app/api/usuarios/route.ts (POST)
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ParticipantBorderColor #0A4453
+skinparam ParticipantBackgroundColor #EEF4F5
+skinparam ParticipantFontColor #0A4453
+skinparam ActorBorderColor #0A4453
+skinparam ActorBackgroundColor #FFFFFF
+skinparam ActorFontColor #0A4453
+skinparam DatabaseBorderColor #0A4453
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseFontColor #0A4453
+skinparam sequence {
+  ArrowColor #0A4453
+  LifeLineBorderColor #0A4453
+  LifeLineBackgroundColor #FFFFFF
+  ParticipantBorderColor #0A4453
+  ParticipantBackgroundColor #EEF4F5
+  ArrowFontColor #0A0A0A
+  LifeLineFontColor #0A4453
+  NoteBackgroundColor #B0CE1D
+  NoteBorderColor #748713
+  NoteFontColor #0A0A0A
+  ActivationBackgroundColor #B0CE1D
+  ActivationBorderColor #748713
+}
+
+actor "Administrador" as A
+boundary "Formulario Nuevo Usuario\n(UsuariosTable.tsx)" as UI
+control "API Usuarios\nPOST /api/usuarios" as API
+control "Control de Acceso\nrequireAdmin()" as SEC
+control "bcrypt" as BC
+control "Prisma ORM" as PR
+database "PostgreSQL" as DB
+
+A -> UI : Completa nombre, apellido,\nusuario, contraseña y rol
+activate UI
+UI -> UI : Valida campos obligatorios\nen el navegador
+UI -> API : POST /api/usuarios\n{ nombre, apellido, usuario, password, id_rol, ... }
+activate API
+
+API -> SEC : requireAdmin()
+activate SEC
+SEC -> SEC : Lee cookie de sesión\ny verifica el token
+SEC --> API : session | error 401 / 403
+deactivate SEC
+
+alt Sin sesión o rol sin permiso
+  API --> UI : 401 "No autorizado" / 403 "Permiso denegado"
+  deactivate API
+
+else Administrador autenticado
+  API -> API : Normaliza y valida datos\n(asStr, asInt)
+
+  alt Faltan campos obligatorios
+    API --> UI : 400 "Nombre, apellido, usuario,\ncontraseña y rol son obligatorios"
+    deactivate API
+
+  else Datos completos
+    API -> PR : usuarios.findUnique({ usuario })
+    activate PR
+    PR -> DB : SELECT ... WHERE usuario = ?
+    activate DB
+    DB --> PR : registro | null
+    deactivate DB
+    PR --> API : usuario existente | null
+    deactivate PR
+
+    alt El nombre de usuario ya existe
+      API --> UI : 409 "El nombre de usuario ya existe"
+      deactivate API
+
+    else Nombre de usuario disponible
+      API -> PR : roles.findUnique({ id_rol })
+      activate PR
+      PR -> DB : SELECT ... FROM roles WHERE id_rol = ?
+      activate DB
+      DB --> PR : rol | null
+      deactivate DB
+      PR --> API : rol
+      deactivate PR
+
+      alt Rol inexistente o inactivo
+        API --> UI : 400 "Rol inválido"
+        deactivate API
+
+      else Rol válido
+        API -> BC : hash(password, 10)
+        activate BC
+        BC --> API : hash de la contraseña
+        deactivate BC
+
+        API -> PR : usuarios.create({ ... })
+        activate PR
+        PR -> DB : INSERT INTO usuarios ...
+        activate DB
+        DB --> PR : usuario creado
+        deactivate DB
+        PR --> API : usuario + rol
+        deactivate PR
+
+        API --> UI : 201 { ok: true, usuario }
+        deactivate API
+
+        UI -> API : GET /api/usuarios
+        activate API
+        API -> PR : usuarios.findMany({ include: roles })
+        activate PR
+        PR -> DB : SELECT usuarios + roles
+        activate DB
+        DB --> PR : listado
+        deactivate DB
+        PR --> API : usuarios
+        deactivate PR
+        API --> UI : 200 { usuarios }
+        deactivate API
+
+        UI --> A : Muestra el usuario en la tabla
+      end
+    end
+  end
+end
+
+deactivate UI
+
+@enduml

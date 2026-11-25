@@ -1,0 +1,59 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE ACTIVIDADES - GENERAR REPORTES (VENTAS, COMPRAS E INVENTARIO)
+' Cubre RF-012
+' Implementado en: app/dashboard/reportes, app/api/reportes/route.ts, lib/reportes.ts
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #EEF4F5
+skinparam ActivityBorderColor #0A4453
+skinparam ActivityFontColor #0A0A0A
+skinparam ArrowColor #0A4453
+skinparam ArrowFontColor #0A0A0A
+skinparam NoteBackgroundColor #B0CE1D
+skinparam NoteBorderColor #748713
+skinparam NoteFontColor #0A0A0A
+skinparam SwimlaneBackgroundColor #FFFFFF
+skinparam SwimlaneBorderColor #0A4453
+skinparam SwimlaneFontColor #0A4453
+
+title Generar Reportes — Actividad
+
+|Administrador|
+|Sistema|
+
+start
+:Acceder a /dashboard/reportes;
+
+if (¿Tiene rol ADMINISTRADOR o ADMINISTRATIVO?) then (Sí)
+  :proxy.ts valida la sesión y el área administrativa;
+  if (¿Tipo de reporte seleccionado?) then (Ventas)
+    :Consultar ventas del periodo\ncon detalle, cliente y vendedor;
+    :Calcular resumen, ventas por día,\npor producto, vendedor y método de pago;
+  elseif (Compras)
+    :Consultar compras del periodo\ncon detalle, proveedor y usuario;
+    :Calcular resumen y compras por proveedor;
+  else (Inventario)
+    :Consultar productos activos\ncon su inventario;
+    :Valorar el stock a costo y a venta;\nDetectar stock bajo;
+  endif
+
+  if (¿Solicita formato CSV?) then (Sí)
+    :Generar archivo CSV con BOM\ny separador punto y coma;
+    :Descargar reporte-ventas.csv\n(reporte-compras.csv / reporte-inventario.csv);
+  else (No)
+    :Mostrar tablas y tarjetas resumen\nen el navegador;
+    if (¿Desea imprimir?) then (Sí)
+      :Generar vista de impresión\ncon membrete de la ferretería;
+    endif
+  endif
+  :Actualizar el módulo en la base de datos;
+else (No)
+  :Redirigir al panel según su rol\nsin acceso a reportes;
+  stop
+endif
+
+stop
+@enduml

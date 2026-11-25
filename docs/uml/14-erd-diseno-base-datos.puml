@@ -1,0 +1,180 @@
+@startuml
+'==============================================================================
+' DIAGRAMA DE DISEÑO DE BASE DE DATOS (Figura 6)
+' Cubre RF-001 a RF-018
+' Implementado en: prisma/schema.prisma - PostgreSQL
+'==============================================================================
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontSize 11
+skinparam linetype ortho
+hide circle
+skinparam entity {
+  BackgroundColor #EEF4F5
+  BorderColor #0A4453
+  FontColor #0A0A0A
+}
+skinparam relation {
+  BorderColor #0A4453
+  FontColor #0A4453
+}
+
+entity "categorias" as categorias {
+  * id_categoria : INT <<PK>>
+  --
+  nombre : VARCHAR(100) <<UNIQUE>>
+  descripcion : VARCHAR(200)
+  estado : BOOLEAN
+}
+
+entity "usuarios" as usuarios {
+  * id_usuario : INT <<PK>>
+  --
+  id_rol : INT <<FK>>
+  nombre : VARCHAR(100)
+  apellido : VARCHAR(100)
+  usuario : VARCHAR(50) <<UNIQUE>>
+  password : VARCHAR(255)
+  telefono : VARCHAR(20)
+  correo : VARCHAR(100)
+  estado : BOOLEAN
+  fecha_registro : TIMESTAMP
+}
+
+entity "roles" as roles {
+  * id_rol : INT <<PK>>
+  --
+  nombre : VARCHAR(50) <<UNIQUE>>
+  descripcion : VARCHAR(150)
+  estado : BOOLEAN
+}
+
+entity "productos" as productos {
+  * id_producto : INT <<PK>>
+  --
+  id_categoria : INT <<FK>>
+  codigo : VARCHAR(50) <<UNIQUE>>
+  nombre : VARCHAR(150)
+  descripcion : VARCHAR(250)
+  unidad_medida : VARCHAR(30)
+  precio_compra : DECIMAL(12,2)
+  precio_venta : DECIMAL(12,2)
+  stock_minimo : INT
+  estado : BOOLEAN
+  fecha_registro : TIMESTAMP
+}
+
+entity "inventario" as inventario {
+  * id_inventario : INT <<PK>>
+  --
+  id_producto : INT <<FK, UNIQUE>>
+  stock_actual : INT
+  stock_minimo : INT
+  ubicacion : VARCHAR(100)
+  fecha_actualizacion : TIMESTAMP
+}
+
+entity "movimientos_inventario" as mov {
+  * id_movimiento : INT <<PK>>
+  --
+  id_producto : INT <<FK>>
+  id_usuario : INT <<FK>>
+  tipo_movimiento : VARCHAR(20)
+  cantidad : INT
+  motivo : VARCHAR(200)
+  fecha_movimiento : TIMESTAMP
+}
+
+entity "clientes" as clientes {
+  * id_cliente : INT <<PK>>
+  --
+  nombre : VARCHAR(100)
+  apellido : VARCHAR(100)
+  ci_nit : VARCHAR(30)
+  telefono : VARCHAR(20)
+  correo : VARCHAR(100)
+  direccion : VARCHAR(200)
+  estado : BOOLEAN
+  fecha_registro : TIMESTAMP
+}
+
+entity "proveedores" as proveedores {
+  * id_proveedor : INT <<PK>>
+  --
+  razon_social : VARCHAR(150)
+  contacto : VARCHAR(100)
+  nit : VARCHAR(30)
+  telefono : VARCHAR(20)
+  correo : VARCHAR(100)
+  direccion : VARCHAR(200)
+  estado : BOOLEAN
+  fecha_registro : TIMESTAMP
+}
+
+entity "compras" as compras {
+  * id_compra : INT <<PK>>
+  --
+  id_proveedor : INT <<FK>>
+  id_usuario : INT <<FK>>
+  fecha_compra : TIMESTAMP
+  numero_factura : VARCHAR(50)
+  tipo_comprobante : VARCHAR(30)
+  subtotal : DECIMAL(12,2)
+  descuento : DECIMAL(12,2)
+  total : DECIMAL(12,2)
+  estado : VARCHAR(20)
+  observaciones : VARCHAR(250)
+}
+
+entity "detalle_compra" as det_compras {
+  * id_detalle_compra : INT <<PK>>
+  --
+  id_compra : INT <<FK>>
+  id_producto : INT <<FK>>
+  cantidad : INT
+  precio_unitario : DECIMAL(12,2)
+  subtotal : DECIMAL(12,2)
+}
+
+entity "ventas" as ventas {
+  * id_venta : INT <<PK>>
+  --
+  id_cliente : INT <<FK, NULL>>
+  id_usuario : INT <<FK>>
+  fecha_venta : TIMESTAMP
+  numero_factura : VARCHAR(50)
+  tipo_comprobante : VARCHAR(30)
+  metodo_pago : VARCHAR(30)
+  subtotal : DECIMAL(12,2)
+  descuento : DECIMAL(12,2)
+  total : DECIMAL(12,2)
+  estado : VARCHAR(20)
+  observaciones : VARCHAR(250)
+}
+
+entity "detalle_venta" as det_ventas {
+  * id_detalle_venta : INT <<PK>>
+  --
+  id_venta : INT <<FK>>
+  id_producto : INT <<FK>>
+  cantidad : INT
+  precio_unitario : DECIMAL(12,2)
+  descuento : DECIMAL(12,2)
+  subtotal : DECIMAL(12,2)
+}
+
+roles       ||--o{ usuarios        : "asigna"
+categorias  ||--o{ productos       : "clasifica"
+productos   ||--o| inventario       : "posee"
+productos   ||--o{ mov             : "registra"
+usuarios    ||--o{ mov             : "realiza"
+proveedores ||--o{ compras          : "abastece"
+usuarios    ||--o{ compras          : "registra"
+compras     ||--|{ det_compras      : "detalla"
+productos   ||--o{ det_compras      : "incluye"
+clientes    ||--o{ ventas           : "realiza"
+usuarios    ||--o{ ventas           : "registra"
+ventas      ||--|{ det_ventas       : "detalla"
+productos   ||--o{ det_ventas       : "incluye"
+
+@enduml

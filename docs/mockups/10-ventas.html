@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modulo 9 - Ventas | Ferreteria LUMINEX ELECTRO CABLE</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="doc-head">
+    <h1>Módulo 9 — Ventas</h1>
+    <p>Ferretería LUMINEX ELECTRO CABLE · Wireframes del registro y consulta de ventas</p>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 9.1.</b> <span>Listado, filtros y detalle de ventas (</span><span class="mono">/dashboard/ventas</span><span>).</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/ventas</span></div>
+      <div class="win-title mono">Ferretería Luminex — Ventas</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Vendedor</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a class="on" href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">VENDEDOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / ventas</span><span class="mono">VENDEDOR</span></div>
+          <div class="body">
+            <h1 class="pt">Ventas</h1>
+            <p class="ps">Registra ventas y consulta el historial por fecha, cliente o producto</p>
+
+            <div class="bar">
+              <div class="f"><label>Desde</label><div class="ctl" style="min-width:110px;">99/99/9999</div></div>
+              <div class="f"><label>Hasta</label><div class="ctl" style="min-width:110px;">99/99/9999</div></div>
+              <div class="f"><label>Cliente</label><div class="ctl sel" style="min-width:170px;"><span>Todos</span><i>▾</i></div></div>
+              <div class="f"><label>Producto</label><div class="ctl sel" style="min-width:170px;"><span>Todos</span><i>▾</i></div></div>
+              <div class="sp"></div>
+              <span class="btn solid">+ Nueva venta</span>
+            </div>
+
+            <table class="t">
+              <thead>
+                <tr><th>N° Factura</th><th>Fecha</th><th>Cliente</th><th>Vendedor</th><th>Pago</th><th>Productos</th><th class="r">Total</th><th>Estado</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">FV-99-999999</td><td class="mono">99/99/9999 99:99</td><td>XXXXX XXXXX</td>
+                  <td>XXXXX XXXXX</td><td><span class="bdg">EFECTIVO</span></td><td>99 ítems</td>
+                  <td class="r mono">Bs 9999999,99</td><td><span class="bdg">REGISTRADA</span></td>
+                  <td><span class="btn sm">Ver detalle</span></td>
+                </tr>
+                <tr class="alt">
+                  <td class="mono">V-999</td><td class="mono">99/99/9999 99:99</td><td>Cliente ocasional</td>
+                  <td>XXXXX XXXXX</td><td><span class="bdg">TARJETA</span></td><td>99 ítems</td>
+                  <td class="r mono">Bs 9999999,99<br><span style="font-size:10px;">-Bs 99,99</span></td>
+                  <td><span class="bdg">REGISTRADA</span></td>
+                  <td><span class="btn sm">Ver detalle</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">FV-99-999999</td><td class="mono">99/99/9999 99:99</td><td>XXXXX XXXXX</td>
+                  <td>XXXXX XXXXX</td><td><span class="bdg">TRANSFERENCIA</span></td><td>99 ítems</td>
+                  <td class="r mono">Bs 9999999,99</td><td><span class="bdg">REGISTRADA</span></td>
+                  <td><span class="btn sm">Ocultar</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="sub-h" style="margin-top:12px;">Detalle de la venta</p>
+            <table class="t">
+              <thead><tr><th>Producto</th><th class="r">Cantidad</th><th class="r">Precio</th><th class="r">Descuento</th><th class="r">Subtotal</th></tr></thead>
+              <tbody>
+                <tr><td>XXXXX (PR-999)</td><td class="r mono">99</td><td class="r mono">Bs 99,99</td><td class="r mono">Bs 0,00</td><td class="r mono">Bs 9999,99</td></tr>
+                <tr class="alt"><td>XXXXX (PR-999)</td><td class="r mono">99</td><td class="r mono">Bs 99,99</td><td class="r mono">Bs 99,99</td><td class="r mono">Bs 9999,99</td></tr>
+              </tbody>
+            </table>
+            <p class="note mono">Obs: XXXXX</p>
+            <p class="note">El módulo de ventas es visible tanto para el administrador como para el vendedor. El detalle se despliega dentro de la propia tabla, sin ventana modal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <p class="cap"><b>Figura 9.2.</b> <span>Formulario de registro de nueva venta.</span></p>
+    <div class="win">
+      <div class="win-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="win-url mono">localhost:3000/dashboard/ventas</span></div>
+      <div class="win-title mono">Ferretería Luminex — Registrar nueva venta</div>
+      <div class="app">
+        <div class="side">
+          <div class="side-brand">Ferretería Luminex</div>
+          <div class="side-sub">Vendedor</div>
+          <div class="nav">
+            <a href="#">Inicio</a><a class="on" href="#">Ventas</a><a href="#">Productos</a>
+            <a href="#">Clientes</a><a href="#">Inventario</a>
+          </div>
+          <div class="side-foot"><div><b>XXXXX XXXXX</b></div><div class="mono">VENDEDOR</div><div style="margin-top:5px;"><span class="btn sm">Cerrar sesión</span></div></div>
+        </div>
+        <div class="main">
+          <div class="top"><span class="mono">Módulo: Dashboard / ventas</span><span class="mono">VENDEDOR</span></div>
+          <div class="body">
+            <h1 class="pt">Ventas</h1>
+            <p class="ps">Registra ventas y consulta el historial por fecha, cliente o producto</p>
+            <div class="ovl">
+              <div class="mdl">
+                <div class="mdl-hd"><span>Registrar nueva venta</span><span class="x">✕</span></div>
+                <div class="mdl-bd">
+
+                  <p class="sec first">1. Cliente</p>
+                  <div class="f" style="margin-bottom:8px;"><label>Cliente registrado</label><div class="ctl sel" style="min-width:0;"><span>Cliente ocasional</span><i>▾</i></div></div>
+                  <span class="chk" style="margin-bottom:8px;"><span class="sq"></span>Registrar datos de un cliente nuevo</span>
+                  <div class="grid2">
+                    <div class="f"><label>Nombre</label><div class="ctl w">XXXXX</div></div>
+                    <div class="f"><label>Apellido</label><div class="ctl w">XXXXX</div></div>
+                    <div class="f"><label>CI / NIT</label><div class="ctl w mono">9999999</div></div>
+                    <div class="f"><label>Teléfono</label><div class="ctl w mono">9999999</div></div>
+                  </div>
+
+                  <p class="sec">2. Productos</p>
+                  <div class="bar" style="background:#fff;">
+                    <div class="f" style="flex:1;"><label>Producto</label><div class="ctl sel" style="min-width:0;"><span>Selecciona un producto…</span><i>▾</i></div></div>
+                    <div class="f"><label>Cantidad</label><div class="ctl mono" style="min-width:70px;">1</div></div>
+                    <span class="btn">Agregar</span>
+                  </div>
+
+                  <table class="t" style="margin-top:8px;">
+                    <thead><tr><th>Producto</th><th class="r">Precio</th><th class="r">Cantidad</th><th class="r">Descuento</th><th class="r">Subtotal</th><th></th></tr></thead>
+                    <tbody>
+                      <tr><td>XXXXX</td><td class="r mono">Bs 99,99</td><td class="r mono">99</td><td class="r mono">0,00</td><td class="r mono">Bs 9999,99</td><td><span class="x">✕</span></td></tr>
+                      <tr class="alt"><td>XXXXX</td><td class="r mono">Bs 99,99</td><td class="r mono">99</td><td class="r mono">99,99</td><td class="r mono">Bs 9999,99</td><td><span class="x">✕</span></td></tr>
+                    </tbody>
+                  </table>
+
+                  <div class="grid2" style="margin-top:10px;">
+                    <div class="f"><label>Método de pago</label><div class="ctl w sel"><span>Efectivo</span><i>▾</i></div></div>
+                    <div class="f"><label>Descuento global (Bs)</label><div class="ctl w mono">0</div></div>
+                    <div class="f full"><label>Observaciones</label><div class="ctl w ta"></div></div>
+                  </div>
+
+                  <div class="tot">
+                    <div><span>Subtotal</span><span class="mono">Bs 9999999,99</span></div>
+                    <div><span>Descuento</span><span class="mono">Bs 0,00</span></div>
+                    <div><span>Total</span><span class="mono">Bs 9999999,99</span></div>
+                  </div>
+                </div>
+                <div class="mdl-ft"><span class="btn">Cancelar</span><span class="btn solid">Registrar venta</span></div>
+              </div>
+            </div>
+            <p class="note">«Método de pago» ofrece: Efectivo, Tarjeta y Transferencia. Solo se pueden añadir productos que tengan stock disponible. El número de factura se genera automáticamente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

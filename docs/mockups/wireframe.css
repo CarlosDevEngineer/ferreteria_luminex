@@ -1,0 +1,132 @@
+/* Wireframes academicos - Ferreteria LUMINEX ELECTRO CABLE
+   Solo escala de grises. Sin colores, sin sombras, sin degradados, sin iconos. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 30px;
+}
+
+.mono { font-family: Consolas, "Courier New", monospace; }
+
+.page { max-width: 1320px; margin: 0 auto; }
+
+.doc-head { border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 26px; }
+.doc-head h1 { font-size: 18px; margin: 0 0 4px; letter-spacing: .3px; }
+.doc-head p { margin: 0; color: #000; font-size: 12px; }
+
+/* ---------- Figura ---------- */
+.fig { margin: 0 0 42px; }
+.cap { margin: 0 0 8px; font-size: 13px; }
+.cap b { font-weight: 600; }
+.cap span { color: #000; }
+
+/* ---------- Ventana de navegador ---------- */
+.win { border: 1px solid #000; background: #fff; }
+.win-bar { display: flex; align-items: center; gap: 5px; background: #fff; border-bottom: 1px solid #000; padding: 3px 5px; }
+.dot { width: 10px; height: 10px; border: 1px solid #000; background: #fff; }
+.win-url { flex: 1; background: #fff; border: 1px solid #000; padding: 1px 6px; font-family: Consolas, "Courier New", monospace; font-size: 10px; color: #000; }
+.win-title { background: #fff; border-bottom: 1px solid #000; border-left: 1px solid #000; padding: 2px 8px; font-size: 10px; color: #000; }
+
+/* ---------- Estructura de la aplicacion ---------- */
+.app { display: flex; min-height: 540px; }
+.side { width: 208px; flex: 0 0 208px; border-right: 1px solid #000; display: flex; flex-direction: column; }
+.side-brand { border-bottom: 1px solid #000; padding: 7px 8px; font-weight: 600; font-size: 12px; }
+.side-sub { border-bottom: 1px solid #000; padding: 3px 8px; font-size: 10px; color: #000; }
+.nav { padding: 6px; flex: 1; }
+.nav a { display: block; border: 1px solid #000; padding: 3px 6px; margin-bottom: 4px; text-decoration: none; color: #000; background: #fff; font-size: 11px; }
+.nav a.on { background: #000; color: #fff; border-color: #000; }
+.side-foot { border-top: 1px solid #000; padding: 6px 8px; font-size: 10px; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.top { border-bottom: 1px solid #000; padding: 4px 10px; display: flex; justify-content: space-between; font-size: 10px; color: #000; background: #fff; }
+.body { padding: 14px; flex: 1; }
+
+/* ---------- Encabezado de pagina ---------- */
+h1.pt { font-size: 16px; margin: 0; }
+p.ps { margin: 2px 0 14px; color: #000; font-size: 12px; }
+.head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.chip { border: 1px solid #000; padding: 1px 7px; font-size: 10px; white-space: nowrap; }
+
+/* ---------- Barra de herramientas / filtros ---------- */
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; border: 1px solid #000; padding: 8px; margin-bottom: 12px; background: #fff; }
+.bar .sp { flex: 1; }
+.bar.bare { background: #fff; padding: 0; border: 0; }
+
+/* ---------- Campos ---------- */
+.f { display: flex; flex-direction: column; gap: 2px; }
+.f > label { font-size: 10px; color: #000; }
+.ctl { border: 1px solid #000; background: #fff; height: 23px; padding: 0 5px; display: flex; align-items: center; font-size: 11px; color: #000; min-width: 130px; }
+.ctl.w { min-width: 230px; }
+.ctl.sel { justify-content: space-between; }
+.ctl.sel i { font-style: normal; font-size: 9px; }
+.ctl.ta { height: 44px; align-items: flex-start; padding-top: 3px; }
+.chk { display: flex; align-items: center; gap: 5px; font-size: 11px; padding-bottom: 4px; }
+.sq { width: 11px; height: 11px; border: 1px solid #000; display: inline-block; background: #fff; }
+
+/* ---------- Botones ---------- */
+.btn { border: 1px solid #000; background: #fff; color: #000; padding: 3px 10px; font-size: 11px; display: inline-block; text-align: center; }
+.btn.solid { background: #000; color: #fff; }
+.btn.lg { padding: 5px 20px; font-size: 12px; }
+.btn.sm { padding: 1px 5px; font-size: 10px; }
+
+/* ---------- Tablas ---------- */
+table.t { width: 100%; border-collapse: collapse; font-size: 11px; }
+table.t th, table.t td { border: 1px solid #000; padding: 3px 6px; text-align: left; vertical-align: top; }
+table.t th { background: #000; color: #fff; font-weight: 600; }
+table.t td.r { text-align: right; }
+table.t tr.alt td { background: #fff; }
+table.t td .rowbtn { margin-right: 3px; }
+.bdg { border: 1px solid #000; padding: 0 4px; font-size: 10px; display: inline-block; white-space: nowrap; background: #fff; }
+.bdg.fill { background: #000; color: #fff; }
+
+/* ---------- Indicadores ---------- */
+.stats { display: grid; gap: 8px; grid-template-columns: repeat(4, 1fr); }
+.st { border: 1px solid #000; padding: 6px 8px; background: #fff; }
+.st .l { font-size: 10px; color: #000; }
+.st .v { font-size: 15px; font-weight: 600; }
+.st .h { font-size: 10px; color: #000; }
+
+/* ---------- Avisos ---------- */
+.alert { border: 1px solid #000; background: #fff; padding: 8px 10px; margin-bottom: 12px; font-size: 11px; }
+.alert b { display: block; margin-bottom: 2px; }
+.msg { border: 1px solid #000; background: #fff; padding: 5px 8px; font-size: 11px; margin-bottom: 10px; }
+
+/* ---------- Ventana modal ---------- */
+.ovl { background: #fff; padding: 16px; }
+.mdl { border: 1px solid #000; background: #fff; max-width: 660px; margin: 0 auto; }
+.mdl.narrow { max-width: 430px; }
+.mdl-hd { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #000; background: #000; color: #fff; padding: 4px 8px; font-weight: 600; font-size: 12px; }
+.mdl-bd { padding: 12px; }
+.mdl-ft { border-top: 1px solid #000; padding: 8px 12px; display: flex; gap: 8px; justify-content: flex-end; }
+.x { border: 1px solid #000; background: #fff; width: 17px; height: 17px; line-height: 14px; text-align: center; font-size: 11px; }
+
+/* ---------- Rejillas y secciones ---------- */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.full { grid-column: 1 / -1; }
+.sec { font-size: 12px; font-weight: 600; border-bottom: 1px solid #000; margin: 12px 0 8px; padding-bottom: 2px; }
+.sec.first { margin-top: 0; }
+.note { font-size: 10px; color: #000; font-style: italic; margin-top: 6px; }
+.tot { border: 1px solid #000; margin-left: auto; width: 250px; font-size: 11px; margin-top: 8px; }
+.tot div { display: flex; justify-content: space-between; border-bottom: 1px solid #000; padding: 2px 6px; }
+.tot div:last-child { border-bottom: 0; font-weight: 600; background: #fff; }
+.split { display: flex; gap: 12px; align-items: flex-start; }
+.sub-h { font-size: 10px; color: #000; margin: 0 0 3px; font-weight: 600; }
+.boxed { border: 1px solid #000; padding: 8px; }
+.list { border: 1px solid #000; font-size: 11px; }
+.list div { border-bottom: 1px solid #000; padding: 4px 6px; display: flex; justify-content: space-between; }
+.list div:last-child { border-bottom: 0; }
+.empty { border: 1px solid #000; padding: 10px; text-align: center; color: #000; font-size: 11px; margin-top: 10px; }
+.imgph { border: 1px solid #000; height: 64px; display: flex; align-items: center; justify-content: center; color: #000; font-size: 10px; background: #fff; }
+.login-wrap { background: #fff; padding: 34px 20px; }
+.login-box { border: 1px solid #000; background: #fff; max-width: 340px; margin: 0 auto; padding: 16px; }
+.index td { font-size: 12px; }
+.index a { color: #000; }
